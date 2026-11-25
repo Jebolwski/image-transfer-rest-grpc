@@ -43,3 +43,21 @@ Bu proje, büyük boyutlu görüntü dosyalarının (1MB, 5MB, 10MB kaplan görs
 | 7-8   | Tam yük testlerinin uygulanması; pcap dosyalarının ve docker stats verilerinin toplanması            |
 | 9     | Verilerin analizi, grafiklerin ve karşılaştırma tablolarının hazırlanması                            |
 | 10    | Nihai raporun, sunumun ve GitHub reposunun tamamlanması                                              |
+
+## Yük Testi ve Analiz (7–9. hafta)
+
+Gereksinim: Docker + Compose v2, python3 (`pandas`, `matplotlib`). k6 ve tcpdump konteyner olarak çalışır.
+
+```bash
+# 1) Küçük deneme (≈1 dk): tek protokol, tek boyut
+PROTOS="rest" SIZES="1" VUS_LIST="1" REPS=1 DURATION=10s bash scripts/run_benchmark.sh
+# 2) Tam matris: 3 protokol x 1/5/10 MB x 1/10/50 VU x 3 tekrar (≈1,5-2 saat)
+bash scripts/run_benchmark.sh
+# 3) Tablolar ve grafikler -> docs/summary.md, docs/charts/*.png, results/summary.csv
+python3 scripts/analyze.py
+```
+
+- Her koşuda servis sıfırdan başlatılır, ısınma turu atılır, iki servise aynı CPU/RAM limiti uygulanır (`CPU_LIMIT`, `MEM_LIMIT`).
+- Ölçülenler: gecikme (ort/p50/p95/p99), verim, CPU, RAM (`docker stats`), ağ baytı (pcap), hata oranı, OOM.
+- Ağ baytı için her (protokol, boyut) çifti 5 istekle ayrıca yakalanır (`docs/pcap/*.pcap`, Wireshark ile açılabilir).
+- Hızlı doğrulama (Docker gerekmez): `python3 scripts/smoke_test.py`.

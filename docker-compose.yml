@@ -1,9 +1,17 @@
-version: '3.8'
+# Her protokol kendi profilinde: testte yalnızca ölçülen servis ayakta olur.
+#   docker compose --profile rest up -d --build
+#   docker compose --profile grpc up -d --build
+# Kaynak limitleri iki servis için de aynıdır (adil karşılaştırma):
+#   CPU_LIMIT=1.0 MEM_LIMIT=2g docker compose --profile rest up -d
 
 services:
   rest-service:
     build: ./rest-service
     container_name: rest_service
+    profiles: ["rest"]
+    cpus: ${CPU_LIMIT:-1.0}
+    mem_limit: ${MEM_LIMIT:-2g}
+    memswap_limit: ${MEM_LIMIT:-2g}
     ports:
       - "8000:8000"
     volumes:
@@ -12,7 +20,22 @@ services:
   grpc-service:
     build: ./grpc-service
     container_name: grpc_service
+    profiles: ["grpc"]
+    cpus: ${CPU_LIMIT:-1.0}
+    mem_limit: ${MEM_LIMIT:-2g}
+    memswap_limit: ${MEM_LIMIT:-2g}
     ports:
       - "50051:50051"
     volumes:
       - ./data:/app/data
+
+  # Yük üreteci: servislerle aynı Docker ağında (rest-service:8000, grpc-service:50051).
+  k6:
+    image: ${K6_IMAGE:-grafana/k6:latest}
+    profiles: ["k6"]
+    entrypoint: ["k6"]
+    volumes:
+      - ./load-tests:/scripts:ro
+      - ./data:/data:ro
+      - ./grpc-service/image.proto:/proto/image.proto:ro
+      - ./results:/results
