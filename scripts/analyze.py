@@ -51,6 +51,9 @@ def load_run(path):
             row["ram_peak_mb"] = s["mem_bytes"].max() / 1e6
             if row["requests"]:
                 row["net_rx_per_req_mb"] = (s["net_rx_bytes"].iloc[-1] - s["net_rx_bytes"].iloc[0]) / 1e6 / row["requests"]
+    if row.get("cpu_avg_pct") is not None and row.get("throughput_rps"):
+        # Yük farklı olduğu için adil karşılaştırma: bir isteğin sunucuda harcadığı CPU süresi (ms)
+        row["cpu_ms_per_req"] = row["cpu_avg_pct"] / 100 / row["throughput_rps"] * 1000
     return row
 
 
@@ -98,6 +101,38 @@ def plot_metric(df, col, ylabel, fname, title, outdir):
     plt.close(fig)
 
 
+def latency_python(results, charts):
+    path = os.path.join(results, "latency_python.csv")
+    if not os.path.exists(path):
+        return ""
+    d = pd.read_csv(path)
+    names = list(dict.fromkeys(d["yol"]))
+    cols = ["#d1495b", "#2e86ab", "#3caea3"]
+    concs = sorted(d["conc"].unique())
+    sizes = sorted(d["size_mb"].unique())
+    fig, axes = plt.subplots(1, len(concs), figsize=(4.8 * len(concs), 3.8), squeeze=False)
+    w = 0.26
+    for ax, c in zip(axes[0], concs):
+        for i, n in enumerate(names):
+            sub = d[(d.yol == n) & (d.conc == c)].set_index("size_mb")
+            xs = [sizes.index(s) + (i - 1) * w for s in sub.index]
+            ax.bar(xs, sub["p50_ms"], w, color=cols[i % 3], label=n)
+        ax.set_xticks(range(len(sizes)))
+        ax.set_xticklabels([f"{s} MB" for s in sizes])
+        ax.set_title(f"{c} eşzamanlı istemci")
+        ax.set_ylabel("p50 gecikme (ms)")
+        ax.grid(axis="y", alpha=0.3)
+    axes[0][0].legend(frameon=False, fontsize=8)
+    fig.suptitle("Python istemcisiyle gecikme (istemci Base64 maliyeti dahil)")
+    fig.tight_layout()
+    fig.savefig(os.path.join(charts, "latency_python.png"), dpi=150)
+    plt.close(fig)
+    show = d[["yol", "size_mb", "conc", "p50_ms", "p95_ms", "rps"]].sort_values(["size_mb", "conc", "yol"])
+    return ("## Gecikme (Python istemcisi, her hücre 20 istek)\n\n"
+            "REST süresi istemcideki Base64 kodlamayı içerir; gRPC ham bayt gönderir.\n\n"
+            + md_table(show, list(show.columns)) + "\n")
+
+
 def md_table(df, cols):
     head = "| " + " | ".join(cols) + " |\n|" + "|".join(["---"] * len(cols)) + "|\n"
     body = ""
@@ -141,13 +176,14 @@ def main():
             ("lat_p95_ms", "p95 gecikme (ms)", "latency_p95.png", "İstek gecikmesi (p95)"),
             ("cpu_avg_pct", "Ortalama CPU (%)", "cpu.png", "Sunucu CPU kullanımı"),
             ("ram_peak_mb", "Tepe RAM (MB)", "ram.png", "Sunucu tepe bellek kullanımı"),
+            ("cpu_ms_per_req", "İstek başına CPU (ms)", "cpu_per_req.png", "İstek başına sunucu CPU maliyeti"),
             ("throughput_rps", "İstek/sn", "throughput.png", "Verim (başarılı iterasyon/sn)"),
         ]:
             if f"{col}_mean" in agg and agg[f"{col}_mean"].notna().any():
                 plot_metric(agg, col, yl, fn, title, charts)
 
         show = ["proto", "size_mb", "vus", "runs", "lat_p50_ms_mean", "lat_p95_ms_mean", "throughput_rps_mean",
-                "cpu_avg_pct_mean", "ram_peak_mb_mean", "error_rate_mean", "oom_runs"]
+                "cpu_avg_pct_mean", "cpu_ms_per_req_mean", "ram_peak_mb_mean", "error_rate_mean", "oom_runs"]
         show = [c for c in show if c in agg.columns]
         md += "## Yük testi (tekrarların ortalaması)\n\n" + md_table(agg[show].sort_values(["size_mb", "vus", "proto"]), show) + "\n"
 
@@ -171,6 +207,7 @@ def main():
         fig.savefig(os.path.join(charts, "network_bytes.png"), dpi=150)
         plt.close(fig)
 
+    md += latency_python(a.results, charts)
     with open(os.path.join(a.docs, "summary.md"), "w") as f:
         f.write(md)
     print(f"Yazıldı: {a.docs}/summary.md, {a.results}/summary.csv, {charts}/*.png")
