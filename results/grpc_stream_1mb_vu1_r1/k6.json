@@ -1,0 +1,85 @@
+{
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "boyut dogru": {
+                "name": "boyut dogru",
+                "path": "::boyut dogru",
+                "id": "b8d4ea0ea8fc36d338e189a77eddb862",
+                "passes": 338,
+                "fails": 0
+            }
+        }
+    },
+    "metrics": {
+        "grpc_streams_msgs_sent": {
+            "count": 5746,
+            "rate": 573.2842247623703
+        },
+        "grpc_req_duration": {
+            "p(99)": 37.866746819999996,
+            "max": 40.336712,
+            "avg": 29.407430390532515,
+            "min": 22.246511,
+            "med": 29.376213999999997,
+            "p(90)": 33.262638,
+            "p(95)": 34.28829405
+        },
+        "data_sent": {
+            "rate": 35393185.50994003,
+            "count": 354744183
+        },
+        "vus": {
+            "min": 1,
+            "max": 1,
+            "value": 1
+        },
+        "checks": {
+            "passes": 338,
+            "fails": 0,
+            "value": 1
+        },
+        "iteration_duration": {
+            "max": 40.567576,
+            "avg": 29.637130224852065,
+            "min": 22.444561,
+            "med": 29.5829385,
+            "p(90)": 33.5213486,
+            "p(95)": 34.516785299999995,
+            "p(99)": 38.0972635
+        },
+        "iterations": {
+            "count": 338,
+            "rate": 33.722601456610015
+        },
+        "vus_max": {
+            "value": 1,
+            "min": 1,
+            "max": 1
+        },
+        "grpc_streams_msgs_received": {
+            "rate": 33.722601456610015,
+            "count": 338
+        },
+        "upload_duration_ms": {
+            "p(99)": 38,
+            "max": 41,
+            "avg": 29.52958579881657,
+            "min": 22,
+            "med": 29,
+            "p(90)": 33,
+            "p(95)": 34
+        },
+        "data_received": {
+            "count": 51930,
+            "rate": 5181.10856107029
+        },
+        "grpc_streams": {
+            "count": 338,
+            "rate": 33.722601456610015
+        }
+    }
+}

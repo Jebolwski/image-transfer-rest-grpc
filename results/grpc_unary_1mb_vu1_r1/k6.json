@@ -1,0 +1,80 @@
+{
+    "metrics": {
+        "iterations": {
+            "count": 324,
+            "rate": 32.30808316738473
+        },
+        "vus": {
+            "value": 1,
+            "min": 1,
+            "max": 1
+        },
+        "upload_duration_ms": {
+            "p(95)": 38,
+            "p(99)": 41.539999999999964,
+            "max": 45,
+            "avg": 30.84259259259259,
+            "min": 25,
+            "med": 30,
+            "p(90)": 35
+        },
+        "checks": {
+            "fails": 0,
+            "passes": 648,
+            "value": 1
+        },
+        "data_sent": {
+            "count": 339955100,
+            "rate": 33899066.802396886
+        },
+        "iteration_duration": {
+            "p(90)": 35.4914355,
+            "p(95)": 37.6911436,
+            "p(99)": 41.44719358999996,
+            "max": 45.342304,
+            "avg": 30.935234191358024,
+            "min": 25.99095,
+            "med": 30.2452855
+        },
+        "vus_max": {
+            "value": 1,
+            "min": 1,
+            "max": 1
+        },
+        "grpc_req_duration": {
+            "p(95)": 6.97232935,
+            "p(99)": 7.62742923,
+            "max": 8.962647,
+            "avg": 5.4416393024691345,
+            "min": 4.35284,
+            "med": 5.196545,
+            "p(90)": 6.40128
+        },
+        "data_received": {
+            "count": 49374,
+            "rate": 4923.392896007573
+        }
+    },
+    "root_group": {
+        "groups": {},
+        "checks": {
+            "status OK": {
+                "name": "status OK",
+                "path": "::status OK",
+                "id": "8f59c0efd244e6b5c27a2bbb17f839cf",
+                "passes": 324,
+                "fails": 0
+            },
+            "boyut dogru": {
+                "id": "b8d4ea0ea8fc36d338e189a77eddb862",
+                "passes": 324,
+                "fails": 0,
+                "name": "boyut dogru",
+                "path": "::boyut dogru"
+            }
+        },
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e"
+    }
+}

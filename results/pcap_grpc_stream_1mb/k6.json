@@ -1,0 +1,75 @@
+{
+    "root_group": {
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "boyut dogru": {
+                "path": "::boyut dogru",
+                "id": "b8d4ea0ea8fc36d338e189a77eddb862",
+                "passes": 5,
+                "fails": 0,
+                "name": "boyut dogru"
+            }
+        },
+        "name": ""
+    },
+    "metrics": {
+        "grpc_req_duration": {
+            "min": 27.188775,
+            "med": 28.798287,
+            "p(90)": 31.6889024,
+            "p(95)": 31.810692200000002,
+            "p(99)": 31.90812404,
+            "max": 31.932482,
+            "avg": 29.336926799999997
+        },
+        "iteration_duration": {
+            "avg": 29.8849266,
+            "min": 27.43477,
+            "med": 29.136193,
+            "p(90)": 31.9235672,
+            "p(95)": 32.0531426,
+            "p(99)": 32.156802920000004,
+            "max": 32.182718
+        },
+        "grpc_streams_msgs_received": {
+            "count": 5,
+            "rate": 33.41435021238295
+        },
+        "upload_duration_ms": {
+            "med": 29,
+            "p(90)": 31.6,
+            "p(95)": 31.8,
+            "p(99)": 31.96,
+            "max": 32,
+            "avg": 29.6,
+            "min": 28
+        },
+        "data_sent": {
+            "count": 5247865,
+            "rate": 35070799.79546141
+        },
+        "data_received": {
+            "count": 1028,
+            "rate": 6869.990403665934
+        },
+        "iterations": {
+            "count": 5,
+            "rate": 33.41435021238295
+        },
+        "grpc_streams": {
+            "count": 5,
+            "rate": 33.41435021238295
+        },
+        "grpc_streams_msgs_sent": {
+            "count": 85,
+            "rate": 568.0439536105101
+        },
+        "checks": {
+            "passes": 5,
+            "fails": 0,
+            "value": 1
+        }
+    }
+}

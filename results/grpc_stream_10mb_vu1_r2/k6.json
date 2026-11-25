@@ -1,0 +1,85 @@
+{
+    "metrics": {
+        "vus_max": {
+            "value": 1,
+            "min": 1,
+            "max": 1
+        },
+        "grpc_streams_msgs_received": {
+            "count": 37,
+            "rate": 3.6943733212873093
+        },
+        "upload_duration_ms": {
+            "min": 238,
+            "med": 271,
+            "p(90)": 287.8,
+            "p(95)": 293.4,
+            "p(99)": 297.56,
+            "max": 299,
+            "avg": 270.5135135135135
+        },
+        "checks": {
+            "passes": 37,
+            "fails": 0,
+            "value": 1
+        },
+        "iterations": {
+            "count": 37,
+            "rate": 3.6943733212873093
+        },
+        "grpc_streams_msgs_sent": {
+            "count": 5957,
+            "rate": 594.7941047272568
+        },
+        "data_received": {
+            "count": 10633,
+            "rate": 1061.6830141958908
+        },
+        "iteration_duration": {
+            "min": 238.010721,
+            "med": 271.055769,
+            "p(90)": 288.044146,
+            "p(95)": 293.5501282,
+            "p(99)": 297.28943172000004,
+            "max": 298.126008,
+            "avg": 270.66590056756763
+        },
+        "grpc_streams": {
+            "count": 37,
+            "rate": 3.6943733212873093
+        },
+        "grpc_req_duration": {
+            "avg": 270.40684570270264,
+            "min": 237.803901,
+            "med": 270.848072,
+            "p(90)": 287.8215288,
+            "p(95)": 293.0654356,
+            "p(99)": 296.63265608,
+            "max": 297.906317
+        },
+        "vus": {
+            "value": 1,
+            "min": 1,
+            "max": 1
+        },
+        "data_sent": {
+            "count": 388296857,
+            "rate": 38770636.46595982
+        }
+    },
+    "root_group": {
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "boyut dogru": {
+                "id": "b8d4ea0ea8fc36d338e189a77eddb862",
+                "passes": 37,
+                "fails": 0,
+                "name": "boyut dogru",
+                "path": "::boyut dogru"
+            }
+        },
+        "name": "",
+        "path": ""
+    }
+}

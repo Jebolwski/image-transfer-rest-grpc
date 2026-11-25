@@ -1,0 +1,80 @@
+{
+    "root_group": {
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "status OK": {
+                "name": "status OK",
+                "path": "::status OK",
+                "id": "8f59c0efd244e6b5c27a2bbb17f839cf",
+                "passes": 725,
+                "fails": 0
+            },
+            "boyut dogru": {
+                "id": "b8d4ea0ea8fc36d338e189a77eddb862",
+                "passes": 725,
+                "fails": 0,
+                "name": "boyut dogru",
+                "path": "::boyut dogru"
+            }
+        },
+        "name": ""
+    },
+    "metrics": {
+        "upload_duration_ms": {
+            "p(90)": 188.60000000000002,
+            "p(95)": 206,
+            "p(99)": 229.76,
+            "max": 254,
+            "avg": 137.6496551724138,
+            "min": 54,
+            "med": 133
+        },
+        "vus_max": {
+            "value": 10,
+            "min": 10,
+            "max": 10
+        },
+        "grpc_req_duration": {
+            "p(90)": 70.5593456,
+            "p(95)": 89.22567699999996,
+            "p(99)": 104.60741324,
+            "max": 165.891855,
+            "avg": 44.45131207034476,
+            "min": 6.118833,
+            "med": 40.738119
+        },
+        "checks": {
+            "passes": 1450,
+            "fails": 0,
+            "value": 1
+        },
+        "data_received": {
+            "count": 114327,
+            "rate": 11389.156530298427
+        },
+        "vus": {
+            "max": 10,
+            "value": 10,
+            "min": 10
+        },
+        "data_sent": {
+            "count": 760705302,
+            "rate": 75780802.06693028
+        },
+        "iteration_duration": {
+            "max": 255.667378,
+            "avg": 138.19954742482773,
+            "min": 54.408137,
+            "med": 133.078585,
+            "p(90)": 189.3856968,
+            "p(95)": 207.3147204,
+            "p(99)": 235.21200732
+        },
+        "iterations": {
+            "count": 725,
+            "rate": 72.2238708657304
+        }
+    }
+}

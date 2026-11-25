@@ -1,0 +1,73 @@
+[pcap] rest_1mb
+  pcap özeti yazıldı
+[load] rest_1mb_vu1_r1
+[load] rest_1mb_vu1_r2
+[load] rest_1mb_vu10_r1
+[load] rest_1mb_vu10_r2
+[load] rest_1mb_vu50_r1
+[load] rest_1mb_vu50_r2
+[pcap] rest_5mb
+  pcap özeti yazıldı
+[load] rest_5mb_vu1_r1
+[load] rest_5mb_vu1_r2
+[load] rest_5mb_vu10_r1
+[load] rest_5mb_vu10_r2
+[load] rest_5mb_vu50_r1
+[load] rest_5mb_vu50_r2
+[pcap] rest_10mb
+  pcap özeti yazıldı
+[load] rest_10mb_vu1_r1
+[load] rest_10mb_vu1_r2
+[load] rest_10mb_vu10_r1
+[load] rest_10mb_vu10_r2
+[load] rest_10mb_vu50_r1
+[load] rest_10mb_vu50_r2
+[pcap] grpc_unary_1mb
+  pcap özeti yazıldı
+[load] grpc_unary_1mb_vu1_r1
+[load] grpc_unary_1mb_vu1_r2
+[load] grpc_unary_1mb_vu10_r1
+[load] grpc_unary_1mb_vu10_r2
+[load] grpc_unary_1mb_vu50_r1
+[load] grpc_unary_1mb_vu50_r2
+[pcap] grpc_unary_5mb
+  pcap özeti yazıldı
+[load] grpc_unary_5mb_vu1_r1
+[load] grpc_unary_5mb_vu1_r2
+[load] grpc_unary_5mb_vu10_r1
+[load] grpc_unary_5mb_vu10_r2
+[load] grpc_unary_5mb_vu50_r1
+[load] grpc_unary_5mb_vu50_r2
+[pcap] grpc_unary_10mb
+  pcap özeti yazıldı
+[load] grpc_unary_10mb_vu1_r1
+[load] grpc_unary_10mb_vu1_r2
+[load] grpc_unary_10mb_vu10_r1
+[load] grpc_unary_10mb_vu10_r2
+[load] grpc_unary_10mb_vu50_r1
+[load] grpc_unary_10mb_vu50_r2
+[pcap] grpc_stream_1mb
+  pcap özeti yazıldı
+[load] grpc_stream_1mb_vu1_r1
+[load] grpc_stream_1mb_vu1_r2
+[load] grpc_stream_1mb_vu10_r1
+[load] grpc_stream_1mb_vu10_r2
+[load] grpc_stream_1mb_vu50_r1
+[load] grpc_stream_1mb_vu50_r2
+[pcap] grpc_stream_5mb
+  pcap özeti yazıldı
+[load] grpc_stream_5mb_vu1_r1
+[load] grpc_stream_5mb_vu1_r2
+[load] grpc_stream_5mb_vu10_r1
+[load] grpc_stream_5mb_vu10_r2
+[load] grpc_stream_5mb_vu50_r1
+[load] grpc_stream_5mb_vu50_r2
+[pcap] grpc_stream_10mb
+  pcap özeti yazıldı
+[load] grpc_stream_10mb_vu1_r1
+[load] grpc_stream_10mb_vu1_r2
+[load] grpc_stream_10mb_vu10_r1
+[load] grpc_stream_10mb_vu10_r2
+[load] grpc_stream_10mb_vu50_r1
+[load] grpc_stream_10mb_vu50_r2
+Bitti. Sonuçları analiz etmek için: python3 scripts/analyze.py

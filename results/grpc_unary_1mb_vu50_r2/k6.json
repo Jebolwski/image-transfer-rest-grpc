@@ -1,0 +1,80 @@
+{
+    "root_group": {
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "status OK": {
+                "name": "status OK",
+                "path": "::status OK",
+                "id": "8f59c0efd244e6b5c27a2bbb17f839cf",
+                "passes": 752,
+                "fails": 0
+            },
+            "boyut dogru": {
+                "name": "boyut dogru",
+                "path": "::boyut dogru",
+                "id": "b8d4ea0ea8fc36d338e189a77eddb862",
+                "passes": 752,
+                "fails": 0
+            }
+        },
+        "name": "",
+        "path": ""
+    },
+    "metrics": {
+        "checks": {
+            "passes": 1504,
+            "fails": 0,
+            "value": 1
+        },
+        "iterations": {
+            "count": 752,
+            "rate": 71.43843891044489
+        },
+        "upload_duration_ms": {
+            "med": 655.5,
+            "p(90)": 917,
+            "p(95)": 991.4499999999999,
+            "p(99)": 1204.2100000000003,
+            "max": 1516,
+            "avg": 669.0757978723404,
+            "min": 106
+        },
+        "data_sent": {
+            "count": 789047377,
+            "rate": 74957862.8181666
+        },
+        "vus_max": {
+            "max": 50,
+            "value": 50,
+            "min": 50
+        },
+        "grpc_req_duration": {
+            "avg": 288.05113370744704,
+            "min": 11.56235,
+            "med": 280.02216250000004,
+            "p(90)": 446.88975429999994,
+            "p(95)": 502.44003524999994,
+            "p(99)": 635.4003022400001,
+            "max": 765.706191
+        },
+        "data_received": {
+            "count": 133981,
+            "rate": 12727.91686656957
+        },
+        "iteration_duration": {
+            "p(95)": 1011.0491294499999,
+            "p(99)": 1254.5267664700002,
+            "max": 1515.918647,
+            "avg": 680.765635114362,
+            "min": 105.794941,
+            "med": 667.8678685,
+            "p(90)": 944.5355016999999
+        },
+        "vus": {
+            "value": 50,
+            "min": 50,
+            "max": 50
+        }
+    }
+}

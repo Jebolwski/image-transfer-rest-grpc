@@ -1,0 +1,85 @@
+{
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "boyut dogru": {
+                "path": "::boyut dogru",
+                "id": "b8d4ea0ea8fc36d338e189a77eddb862",
+                "passes": 73,
+                "fails": 0,
+                "name": "boyut dogru"
+            }
+        }
+    },
+    "metrics": {
+        "grpc_req_duration": {
+            "p(95)": 152.13091300000002,
+            "p(99)": 153.85652364,
+            "max": 154.015437,
+            "avg": 137.8065768219178,
+            "min": 123.528851,
+            "med": 137.864526,
+            "p(90)": 148.9466498
+        },
+        "upload_duration_ms": {
+            "avg": 137.986301369863,
+            "min": 124,
+            "med": 138,
+            "p(90)": 148.6,
+            "p(95)": 152,
+            "p(99)": 154.28,
+            "max": 155
+        },
+        "iterations": {
+            "count": 73,
+            "rate": 7.242722725691919
+        },
+        "vus": {
+            "value": 1,
+            "min": 1,
+            "max": 1
+        },
+        "grpc_streams": {
+            "count": 73,
+            "rate": 7.242722725691919
+        },
+        "grpc_streams_msgs_sent": {
+            "count": 5913,
+            "rate": 586.6605407810454
+        },
+        "grpc_streams_msgs_received": {
+            "count": 73,
+            "rate": 7.242722725691919
+        },
+        "data_sent": {
+            "count": 383053181,
+            "rate": 38004766.83804493
+        },
+        "iteration_duration": {
+            "min": 123.753319,
+            "med": 138.110265,
+            "p(90)": 149.4983258,
+            "p(95)": 152.3460984,
+            "p(99)": 154.06949756,
+            "max": 154.230473,
+            "avg": 138.0531138630137
+        },
+        "checks": {
+            "passes": 73,
+            "fails": 0,
+            "value": 1
+        },
+        "data_received": {
+            "count": 15585,
+            "rate": 1546.2716942453226
+        },
+        "vus_max": {
+            "value": 1,
+            "min": 1,
+            "max": 1
+        }
+    }
+}

@@ -1,0 +1,80 @@
+{
+    "root_group": {
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "status OK": {
+                "name": "status OK",
+                "path": "::status OK",
+                "id": "8f59c0efd244e6b5c27a2bbb17f839cf",
+                "passes": 37,
+                "fails": 0
+            },
+            "boyut dogru": {
+                "name": "boyut dogru",
+                "path": "::boyut dogru",
+                "id": "b8d4ea0ea8fc36d338e189a77eddb862",
+                "passes": 37,
+                "fails": 0
+            }
+        },
+        "name": "",
+        "path": ""
+    },
+    "metrics": {
+        "data_received": {
+            "count": 9951,
+            "rate": 981.4501305575442
+        },
+        "vus": {
+            "value": 1,
+            "min": 1,
+            "max": 1
+        },
+        "vus_max": {
+            "value": 1,
+            "min": 1,
+            "max": 1
+        },
+        "grpc_req_duration": {
+            "min": 41.886662,
+            "med": 44.936516,
+            "p(90)": 48.1123892,
+            "p(95)": 48.7165998,
+            "p(99)": 49.82444524,
+            "max": 50.3983,
+            "avg": 45.08625029729729
+        },
+        "iteration_duration": {
+            "avg": 274.01153291891876,
+            "min": 261.58138,
+            "med": 273.656915,
+            "p(90)": 280.8039824,
+            "p(95)": 286.8504737999999,
+            "p(99)": 295.250433,
+            "max": 295.598652
+        },
+        "iterations": {
+            "count": 37,
+            "rate": 3.649246792345406
+        },
+        "upload_duration_ms": {
+            "p(99)": 295.28,
+            "max": 296,
+            "avg": 273.9189189189189,
+            "min": 261,
+            "med": 273,
+            "p(90)": 281,
+            "p(95)": 285.99999999999994
+        },
+        "checks": {
+            "passes": 74,
+            "fails": 0,
+            "value": 1
+        },
+        "data_sent": {
+            "count": 388190123,
+            "rate": 38286528.68048429
+        }
+    }
+}

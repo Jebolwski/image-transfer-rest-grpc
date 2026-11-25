@@ -1,0 +1,85 @@
+{
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "boyut dogru": {
+                "path": "::boyut dogru",
+                "id": "b8d4ea0ea8fc36d338e189a77eddb862",
+                "passes": 72,
+                "fails": 0,
+                "name": "boyut dogru"
+            }
+        }
+    },
+    "metrics": {
+        "iteration_duration": {
+            "avg": 1526.3429766111112,
+            "min": 1006.354269,
+            "med": 1546.169731,
+            "p(90)": 1695.3238170999998,
+            "p(95)": 1740.44572975,
+            "p(99)": 1768.4455147700003,
+            "max": 1788.932645
+        },
+        "iterations": {
+            "count": 72,
+            "rate": 6.495676242695251
+        },
+        "vus_max": {
+            "value": 10,
+            "min": 10,
+            "max": 10
+        },
+        "grpc_streams": {
+            "count": 72,
+            "rate": 6.495676242695251
+        },
+        "grpc_req_duration": {
+            "avg": 1520.2123145833325,
+            "min": 1006.127966,
+            "med": 1537.5911535,
+            "p(90)": 1684.4950322,
+            "p(95)": 1713.5383255,
+            "p(99)": 1761.19392177,
+            "max": 1767.79118
+        },
+        "grpc_streams_msgs_sent": {
+            "count": 11592,
+            "rate": 1045.8038750739354
+        },
+        "grpc_streams_msgs_received": {
+            "rate": 6.495676242695251,
+            "count": 72
+        },
+        "checks": {
+            "passes": 72,
+            "fails": 0,
+            "value": 1
+        },
+        "vus": {
+            "value": 8,
+            "min": 8,
+            "max": 10
+        },
+        "upload_duration_ms": {
+            "avg": 1520.986111111111,
+            "min": 1006,
+            "med": 1538,
+            "p(90)": 1684.9,
+            "p(95)": 1713.9,
+            "p(99)": 1761.6100000000001,
+            "max": 1768
+        },
+        "data_sent": {
+            "count": 755609080,
+            "rate": 68169332.63501133
+        },
+        "data_received": {
+            "count": 25586,
+            "rate": 2308.310727022232
+        }
+    }
+}

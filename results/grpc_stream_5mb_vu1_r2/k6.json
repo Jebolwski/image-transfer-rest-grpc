@@ -1,0 +1,85 @@
+{
+    "metrics": {
+        "iteration_duration": {
+            "max": 170.310331,
+            "avg": 136.89744205405407,
+            "min": 121.752041,
+            "med": 136.0548665,
+            "p(90)": 147.7487597,
+            "p(95)": 149.87871189999998,
+            "p(99)": 158.13173296999992
+        },
+        "vus_max": {
+            "value": 1,
+            "min": 1,
+            "max": 1
+        },
+        "grpc_streams_msgs_received": {
+            "rate": 7.303876226728947,
+            "count": 74
+        },
+        "upload_duration_ms": {
+            "p(90)": 147.7,
+            "p(95)": 150,
+            "p(99)": 157.58999999999992,
+            "max": 170,
+            "avg": 136.77027027027026,
+            "min": 121,
+            "med": 136
+        },
+        "data_sent": {
+            "count": 388300494,
+            "rate": 38325658.74261765
+        },
+        "iterations": {
+            "rate": 7.303876226728947,
+            "count": 74
+        },
+        "grpc_streams": {
+            "count": 74,
+            "rate": 7.303876226728947
+        },
+        "grpc_req_duration": {
+            "max": 170.088931,
+            "avg": 136.64920860810807,
+            "min": 121.536292,
+            "med": 135.8126325,
+            "p(90)": 147.3442826,
+            "p(95)": 149.65058345,
+            "p(99)": 157.90904232999995
+        },
+        "data_received": {
+            "count": 15789,
+            "rate": 1558.3905641057208
+        },
+        "vus": {
+            "max": 1,
+            "value": 1,
+            "min": 1
+        },
+        "grpc_streams_msgs_sent": {
+            "count": 5994,
+            "rate": 591.6139743650447
+        },
+        "checks": {
+            "passes": 74,
+            "fails": 0,
+            "value": 1
+        }
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "boyut dogru": {
+                "name": "boyut dogru",
+                "path": "::boyut dogru",
+                "id": "b8d4ea0ea8fc36d338e189a77eddb862",
+                "passes": 74,
+                "fails": 0
+            }
+        }
+    }
+}

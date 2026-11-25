@@ -1,0 +1,85 @@
+{
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "boyut dogru": {
+                "path": "::boyut dogru",
+                "id": "b8d4ea0ea8fc36d338e189a77eddb862",
+                "passes": 674,
+                "fails": 0,
+                "name": "boyut dogru"
+            }
+        }
+    },
+    "metrics": {
+        "vus_max": {
+            "max": 50,
+            "value": 50,
+            "min": 50
+        },
+        "grpc_streams": {
+            "count": 674,
+            "rate": 63.976992473226815
+        },
+        "grpc_streams_msgs_sent": {
+            "count": 11458,
+            "rate": 1087.6088720448558
+        },
+        "vus": {
+            "value": 50,
+            "min": 50,
+            "max": 50
+        },
+        "upload_duration_ms": {
+            "med": 726.5,
+            "p(90)": 845,
+            "p(95)": 893.7,
+            "p(99)": 1041.6099999999992,
+            "max": 1324,
+            "avg": 731.093471810089,
+            "min": 400
+        },
+        "checks": {
+            "passes": 674,
+            "fails": 0,
+            "value": 1
+        },
+        "data_received": {
+            "count": 131067,
+            "rate": 12441.057080843351
+        },
+        "iteration_duration": {
+            "min": 400.074211,
+            "med": 742.8041310000001,
+            "p(90)": 894.5582105,
+            "p(95)": 991.5236927000001,
+            "p(99)": 1176.3338105599998,
+            "max": 1328.502997,
+            "avg": 756.0036572047479
+        },
+        "iterations": {
+            "rate": 63.976992473226815,
+            "count": 674
+        },
+        "grpc_req_duration": {
+            "p(99)": 1038.3872286599992,
+            "max": 1324.103973,
+            "avg": 729.1356796750733,
+            "min": 399.530077,
+            "med": 724.7836520000001,
+            "p(90)": 844.4892881000001,
+            "p(95)": 887.5025810500001
+        },
+        "data_sent": {
+            "count": 707408701,
+            "rate": 67148191.60144237
+        },
+        "grpc_streams_msgs_received": {
+            "count": 674,
+            "rate": 63.976992473226815
+        }
+    }
+}

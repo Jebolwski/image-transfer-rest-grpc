@@ -1,0 +1,85 @@
+{
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "boyut dogru": {
+                "name": "boyut dogru",
+                "path": "::boyut dogru",
+                "id": "b8d4ea0ea8fc36d338e189a77eddb862",
+                "passes": 148,
+                "fails": 0
+            }
+        }
+    },
+    "metrics": {
+        "vus": {
+            "max": 50,
+            "value": 9,
+            "min": 9
+        },
+        "grpc_req_duration": {
+            "avg": 3725.886674141891,
+            "min": 2798.179961,
+            "med": 3580.217922,
+            "p(90)": 4718.7031519,
+            "p(95)": 5108.381126200001,
+            "p(99)": 6065.98186332,
+            "max": 6288.78846
+        },
+        "grpc_streams_msgs_received": {
+            "count": 148,
+            "rate": 11.146494178212036
+        },
+        "iterations": {
+            "count": 148,
+            "rate": 11.146494178212036
+        },
+        "grpc_streams_msgs_sent": {
+            "count": 11988,
+            "rate": 902.8660284351749
+        },
+        "vus_max": {
+            "value": 50,
+            "min": 50,
+            "max": 50
+        },
+        "upload_duration_ms": {
+            "min": 2799,
+            "med": 3584,
+            "p(90)": 4719.400000000001,
+            "p(95)": 5108.85,
+            "p(99)": 6067.08,
+            "max": 6289,
+            "avg": 3728.5675675675675
+        },
+        "data_sent": {
+            "rate": 58490600.607356936,
+            "count": 776621667
+        },
+        "data_received": {
+            "count": 57559,
+            "rate": 4335.007151376396
+        },
+        "checks": {
+            "passes": 148,
+            "fails": 0,
+            "value": 1
+        },
+        "iteration_duration": {
+            "p(99)": 6308.35932772,
+            "max": 6636.861244,
+            "avg": 3839.5175034054046,
+            "min": 2798.485233,
+            "med": 3601.5132329999997,
+            "p(90)": 5331.058633500001,
+            "p(95)": 5810.17007235
+        },
+        "grpc_streams": {
+            "rate": 11.146494178212036,
+            "count": 148
+        }
+    }
+}

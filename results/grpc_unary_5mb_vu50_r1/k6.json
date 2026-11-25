@@ -1,0 +1,80 @@
+{
+    "root_group": {
+        "checks": {
+            "status OK": {
+                "fails": 0,
+                "name": "status OK",
+                "path": "::status OK",
+                "id": "8f59c0efd244e6b5c27a2bbb17f839cf",
+                "passes": 173
+            },
+            "boyut dogru": {
+                "name": "boyut dogru",
+                "path": "::boyut dogru",
+                "id": "b8d4ea0ea8fc36d338e189a77eddb862",
+                "passes": 173,
+                "fails": 0
+            }
+        },
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {}
+    },
+    "metrics": {
+        "data_sent": {
+            "rate": 72708818.28521422,
+            "count": 907537070
+        },
+        "data_received": {
+            "count": 43552,
+            "rate": 3489.2397882520095
+        },
+        "iterations": {
+            "count": 173,
+            "rate": 13.86017825513404
+        },
+        "vus": {
+            "value": 9,
+            "min": 9,
+            "max": 50
+        },
+        "vus_max": {
+            "value": 50,
+            "min": 50,
+            "max": 50
+        },
+        "grpc_req_duration": {
+            "med": 548.619907,
+            "p(90)": 1410.7434006000003,
+            "p(95)": 1638.0298834000005,
+            "p(99)": 1853.5261014000002,
+            "max": 2143.289429,
+            "avg": 675.4925317052024,
+            "min": 91.884855
+        },
+        "upload_duration_ms": {
+            "p(99)": 4699.24,
+            "max": 4731,
+            "avg": 3172.583815028902,
+            "min": 1855,
+            "med": 3107,
+            "p(90)": 4067.0000000000014,
+            "p(95)": 4334.4
+        },
+        "iteration_duration": {
+            "med": 3131.422982,
+            "p(90)": 4186.056134400002,
+            "p(95)": 4502.373303,
+            "p(99)": 4730.30831344,
+            "max": 4751.456026,
+            "avg": 3208.32157731792,
+            "min": 1855.376807
+        },
+        "checks": {
+            "fails": 0,
+            "passes": 346,
+            "value": 1
+        }
+    }
+}

@@ -1,0 +1,80 @@
+{
+    "root_group": {
+        "checks": {
+            "status OK": {
+                "name": "status OK",
+                "path": "::status OK",
+                "id": "8f59c0efd244e6b5c27a2bbb17f839cf",
+                "passes": 84,
+                "fails": 0
+            },
+            "boyut dogru": {
+                "name": "boyut dogru",
+                "path": "::boyut dogru",
+                "id": "b8d4ea0ea8fc36d338e189a77eddb862",
+                "passes": 84,
+                "fails": 0
+            }
+        },
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {}
+    },
+    "metrics": {
+        "grpc_req_duration": {
+            "avg": 221.31071415476197,
+            "min": 93.726413,
+            "med": 194.167273,
+            "p(90)": 288.8700285,
+            "p(95)": 473.3901658499995,
+            "p(99)": 609.5173987600001,
+            "max": 665.294584
+        },
+        "checks": {
+            "passes": 168,
+            "fails": 0,
+            "value": 1
+        },
+        "vus": {
+            "max": 10,
+            "value": 2,
+            "min": 2
+        },
+        "data_received": {
+            "count": 18377,
+            "rate": 1677.1999240706032
+        },
+        "upload_duration_ms": {
+            "avg": 1262.642857142857,
+            "min": 709,
+            "med": 1271.5,
+            "p(90)": 1461.8,
+            "p(95)": 1515.8499999999997,
+            "p(99)": 1682.48,
+            "max": 1719
+        },
+        "data_sent": {
+            "count": 881299049,
+            "rate": 80432861.62411138
+        },
+        "iteration_duration": {
+            "p(90)": 1461.9244053,
+            "p(95)": 1535.1976005499996,
+            "p(99)": 1704.16721761,
+            "max": 1720.938059,
+            "avg": 1265.0655199642858,
+            "min": 708.567689,
+            "med": 1273.914769
+        },
+        "iterations": {
+            "count": 84,
+            "rate": 7.66636521858468
+        },
+        "vus_max": {
+            "value": 10,
+            "min": 10,
+            "max": 10
+        }
+    }
+}

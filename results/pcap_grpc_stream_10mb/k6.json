@@ -1,0 +1,85 @@
+{
+    "metrics": {
+        "iterations": {
+            "count": 5,
+            "rate": 3.524420209631964
+        },
+        "vus": {
+            "value": 1,
+            "min": 1,
+            "max": 1
+        },
+        "grpc_streams": {
+            "count": 5,
+            "rate": 3.524420209631964
+        },
+        "data_sent": {
+            "count": 52472743,
+            "rate": 36987199.17680483
+        },
+        "iteration_duration": {
+            "p(99)": 319.09209336000004,
+            "max": 320.391654,
+            "avg": 283.6959982,
+            "min": 250.800029,
+            "med": 282.683978,
+            "p(90)": 307.39604760000003,
+            "p(95)": 313.8938508
+        },
+        "upload_duration_ms": {
+            "med": 283,
+            "p(90)": 307.2,
+            "p(95)": 313.6,
+            "p(99)": 318.72,
+            "max": 320,
+            "avg": 283.4,
+            "min": 251
+        },
+        "grpc_streams_msgs_sent": {
+            "count": 805,
+            "rate": 567.4316537507462
+        },
+        "grpc_req_duration": {
+            "min": 250.591451,
+            "med": 282.46122,
+            "p(90)": 307.1671286,
+            "p(95)": 313.6681818,
+            "p(99)": 318.86902436,
+            "max": 320.169235,
+            "avg": 283.19494180000004
+        },
+        "data_received": {
+            "count": 1682,
+            "rate": 1185.6149585201927
+        },
+        "vus_max": {
+            "value": 1,
+            "min": 1,
+            "max": 1
+        },
+        "grpc_streams_msgs_received": {
+            "count": 5,
+            "rate": 3.524420209631964
+        },
+        "checks": {
+            "passes": 5,
+            "fails": 0,
+            "value": 1
+        }
+    },
+    "root_group": {
+        "checks": {
+            "boyut dogru": {
+                "name": "boyut dogru",
+                "path": "::boyut dogru",
+                "id": "b8d4ea0ea8fc36d338e189a77eddb862",
+                "passes": 5,
+                "fails": 0
+            }
+        },
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {}
+    }
+}

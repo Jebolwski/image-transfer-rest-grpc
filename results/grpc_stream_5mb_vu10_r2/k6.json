@@ -1,0 +1,85 @@
+{
+    "metrics": {
+        "vus": {
+            "min": 10,
+            "max": 10,
+            "value": 10
+        },
+        "grpc_streams": {
+            "count": 139,
+            "rate": 13.443293322972721
+        },
+        "upload_duration_ms": {
+            "p(90)": 855.2,
+            "p(95)": 915,
+            "p(99)": 992.1200000000001,
+            "max": 1108,
+            "avg": 736.5539568345324,
+            "min": 466,
+            "med": 724
+        },
+        "grpc_streams_msgs_sent": {
+            "count": 11259,
+            "rate": 1088.9067591607904
+        },
+        "checks": {
+            "passes": 139,
+            "fails": 0,
+            "value": 1
+        },
+        "data_received": {
+            "rate": 3517.403847936654,
+            "count": 36369
+        },
+        "iteration_duration": {
+            "avg": 742.2240925107914,
+            "min": 465.639638,
+            "med": 730.491786,
+            "p(90)": 856.1300132,
+            "p(95)": 915.3116349000001,
+            "p(99)": 998.70164738,
+            "max": 1109.034098
+        },
+        "iterations": {
+            "count": 139,
+            "rate": 13.443293322972721
+        },
+        "data_sent": {
+            "rate": 70541406.5074402,
+            "count": 729378975
+        },
+        "vus_max": {
+            "value": 10,
+            "min": 10,
+            "max": 10
+        },
+        "grpc_req_duration": {
+            "avg": 736.2795764244606,
+            "min": 465.387214,
+            "med": 723.831737,
+            "p(90)": 855.1285542,
+            "p(95)": 915.0439014,
+            "p(99)": 991.5955908600001,
+            "max": 1108.119653
+        },
+        "grpc_streams_msgs_received": {
+            "rate": 13.443293322972721,
+            "count": 139
+        }
+    },
+    "root_group": {
+        "groups": {},
+        "checks": {
+            "boyut dogru": {
+                "passes": 139,
+                "fails": 0,
+                "name": "boyut dogru",
+                "path": "::boyut dogru",
+                "id": "b8d4ea0ea8fc36d338e189a77eddb862"
+            }
+        },
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e"
+    }
+}

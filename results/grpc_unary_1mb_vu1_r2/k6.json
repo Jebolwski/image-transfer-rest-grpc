@@ -1,0 +1,80 @@
+{
+    "metrics": {
+        "data_sent": {
+            "count": 336807376,
+            "rate": 33617328.57802746
+        },
+        "iteration_duration": {
+            "p(90)": 35.416767,
+            "p(95)": 39.053186,
+            "p(99)": 45.29551180000001,
+            "max": 52.40335,
+            "avg": 31.195603691588783,
+            "min": 26.141637,
+            "med": 30.332851
+        },
+        "vus": {
+            "value": 1,
+            "min": 1,
+            "max": 1
+        },
+        "vus_max": {
+            "value": 1,
+            "min": 1,
+            "max": 1
+        },
+        "checks": {
+            "passes": 642,
+            "fails": 0,
+            "value": 1
+        },
+        "data_received": {
+            "count": 48934,
+            "rate": 4884.187443202537
+        },
+        "iterations": {
+            "count": 321,
+            "rate": 32.039566952793855
+        },
+        "grpc_req_duration": {
+            "p(95)": 7.277024,
+            "p(99)": 7.8909242000000015,
+            "max": 9.040199,
+            "avg": 5.471410046728972,
+            "min": 4.372297,
+            "med": 5.218832,
+            "p(90)": 6.62776
+        },
+        "upload_duration_ms": {
+            "med": 30,
+            "p(90)": 35,
+            "p(95)": 39,
+            "p(99)": 45,
+            "max": 52,
+            "avg": 31.115264797507788,
+            "min": 26
+        }
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "status OK": {
+                "path": "::status OK",
+                "id": "8f59c0efd244e6b5c27a2bbb17f839cf",
+                "passes": 321,
+                "fails": 0,
+                "name": "status OK"
+            },
+            "boyut dogru": {
+                "name": "boyut dogru",
+                "path": "::boyut dogru",
+                "id": "b8d4ea0ea8fc36d338e189a77eddb862",
+                "passes": 321,
+                "fails": 0
+            }
+        }
+    }
+}

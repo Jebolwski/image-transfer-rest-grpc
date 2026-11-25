@@ -1,0 +1,80 @@
+{
+    "metrics": {
+        "vus": {
+            "value": 1,
+            "min": 1,
+            "max": 1
+        },
+        "vus_max": {
+            "value": 1,
+            "min": 1,
+            "max": 1
+        },
+        "grpc_req_duration": {
+            "p(95)": 50.5338748,
+            "p(99)": 51.67372856,
+            "max": 51.958692,
+            "avg": 46.0439934,
+            "min": 44.288185,
+            "med": 44.770457,
+            "p(90)": 49.1090576
+        },
+        "data_sent": {
+            "count": 52458292,
+            "rate": 38607984.66614609
+        },
+        "iteration_duration": {
+            "avg": 271.71577879999995,
+            "min": 263.686065,
+            "med": 268.775001,
+            "p(90)": 279.258567,
+            "p(95)": 280.148431,
+            "p(99)": 280.8603222,
+            "max": 281.038295
+        },
+        "checks": {
+            "passes": 10,
+            "fails": 0,
+            "value": 1
+        },
+        "data_received": {
+            "count": 1218,
+            "rate": 896.4173923803303
+        },
+        "iterations": {
+            "count": 5,
+            "rate": 3.679874352957021
+        },
+        "upload_duration_ms": {
+            "avg": 271.4,
+            "min": 264,
+            "med": 269,
+            "p(90)": 279,
+            "p(95)": 280,
+            "p(99)": 280.8,
+            "max": 281
+        }
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "status OK": {
+                "name": "status OK",
+                "path": "::status OK",
+                "id": "8f59c0efd244e6b5c27a2bbb17f839cf",
+                "passes": 5,
+                "fails": 0
+            },
+            "boyut dogru": {
+                "name": "boyut dogru",
+                "path": "::boyut dogru",
+                "id": "b8d4ea0ea8fc36d338e189a77eddb862",
+                "passes": 5,
+                "fails": 0
+            }
+        }
+    }
+}

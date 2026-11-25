@@ -1,0 +1,80 @@
+{
+    "metrics": {
+        "upload_duration_ms": {
+            "p(95)": 148.9,
+            "p(99)": 161,
+            "max": 161,
+            "avg": 140,
+            "min": 130,
+            "med": 139,
+            "p(90)": 147
+        },
+        "checks": {
+            "passes": 144,
+            "fails": 0,
+            "value": 1
+        },
+        "iterations": {
+            "count": 72,
+            "rate": 7.133689487754776
+        },
+        "vus_max": {
+            "value": 1,
+            "min": 1,
+            "max": 1
+        },
+        "grpc_req_duration": {
+            "p(90)": 24.220423399999998,
+            "p(95)": 25.3111566,
+            "p(99)": 33.17409628000002,
+            "max": 35.459822,
+            "avg": 23.14294911111111,
+            "min": 21.32977,
+            "med": 22.7197885
+        },
+        "data_sent": {
+            "count": 377701858,
+            "rate": 37422330.19333399
+        },
+        "iteration_duration": {
+            "avg": 140.16379716666668,
+            "min": 129.746756,
+            "med": 139.2486235,
+            "p(90)": 146.7950861,
+            "p(95)": 149.18153385,
+            "p(99)": 160.68955923000001,
+            "max": 160.739605
+        },
+        "vus": {
+            "max": 1,
+            "value": 1,
+            "min": 1
+        },
+        "data_received": {
+            "count": 15189,
+            "rate": 1504.911244854268
+        }
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "status OK": {
+                "path": "::status OK",
+                "id": "8f59c0efd244e6b5c27a2bbb17f839cf",
+                "passes": 72,
+                "fails": 0,
+                "name": "status OK"
+            },
+            "boyut dogru": {
+                "passes": 72,
+                "fails": 0,
+                "name": "boyut dogru",
+                "path": "::boyut dogru",
+                "id": "b8d4ea0ea8fc36d338e189a77eddb862"
+            }
+        }
+    }
+}

@@ -1,0 +1,6 @@
+{
+  "packets": 1501,
+  "wire_bytes": 26329636,
+  "tcp_payload_c2s": 26229475,
+  "tcp_payload_s2c": 1079
+}

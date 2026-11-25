@@ -1,0 +1,80 @@
+{
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "status OK": {
+                "name": "status OK",
+                "path": "::status OK",
+                "id": "8f59c0efd244e6b5c27a2bbb17f839cf",
+                "passes": 727,
+                "fails": 0
+            },
+            "boyut dogru": {
+                "name": "boyut dogru",
+                "path": "::boyut dogru",
+                "id": "b8d4ea0ea8fc36d338e189a77eddb862",
+                "passes": 727,
+                "fails": 0
+            }
+        }
+    },
+    "metrics": {
+        "checks": {
+            "passes": 1454,
+            "fails": 0,
+            "value": 1
+        },
+        "data_sent": {
+            "count": 762803633,
+            "rate": 75918427.2542327
+        },
+        "iteration_duration": {
+            "avg": 137.86865610041272,
+            "min": 49.177849,
+            "med": 132.884628,
+            "p(90)": 190.401601,
+            "p(95)": 206.88018259999998,
+            "p(99)": 241.21670182,
+            "max": 341.868476
+        },
+        "vus": {
+            "max": 10,
+            "value": 10,
+            "min": 10
+        },
+        "data_received": {
+            "count": 114495,
+            "rate": 11395.174265607324
+        },
+        "iterations": {
+            "count": 727,
+            "rate": 72.35505210792195
+        },
+        "grpc_req_duration": {
+            "avg": 43.28039199449789,
+            "min": 4.427871,
+            "med": 40.59166,
+            "p(90)": 67.70267419999999,
+            "p(95)": 76.25725389999998,
+            "p(99)": 97.21678358000004,
+            "max": 116.278283
+        },
+        "vus_max": {
+            "value": 10,
+            "min": 10,
+            "max": 10
+        },
+        "upload_duration_ms": {
+            "min": 49,
+            "med": 132,
+            "p(90)": 189.39999999999998,
+            "p(95)": 206.39999999999986,
+            "p(99)": 240.74,
+            "max": 342,
+            "avg": 137.3700137551582
+        }
+    }
+}
