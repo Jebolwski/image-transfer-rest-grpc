@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REST (Base64) vs gRPC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #f3f4f6;
+      --surface: #ffffff;
+      --surface-2: #f8f9fb;
+      --surface-hover: #f1f3f6;
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.14);
+      --text: #111827;
+      --text-2: #4b5563;
+      --muted: #8b94a4;
+      --pill-active-bg: #18181b;
+      --pill-active-text: #ffffff;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.07);
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --rest: #ec4899;
+      --rest-soft: rgba(236, 72, 153, 0.14);
+      --unary: #2563eb;
+      --unary-soft: rgba(37, 99, 235, 0.14);
+      --stream: #16a34a;
+      --stream-soft: rgba(22, 163, 74, 0.14);
+      --green-badge-bg: #dcfce7;
+      --green-badge-text: #15803d;
+      --red-badge-bg: #fee2e2;
+      --red-badge-text: #b91c1c;
+      --log-bg: #f8fafc;
+      --chart-grid: rgba(15, 23, 42, 0.06);
+      --radius: 22px;
+      --radius-sm: 12px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b0e14;
+      --surface: #141821;
+      --surface-2: #1a202c;
+      --surface-hover: #212838;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.15);
+      --text: #f3f4f6;
+      --text-2: #cbd5e1;
+      --muted: #7c889e;
+      --pill-active-bg: #f8fafc;
+      --pill-active-text: #0f172a;
+      --shadow: 0 2px 6px rgba(0, 0, 0, 0.35), 0 12px 30px -12px rgba(0, 0, 0, 0.55);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+      --rest: #f472b6;
+      --rest-soft: rgba(244, 114, 182, 0.18);
+      --unary: #60a5fa;
+      --unary-soft: rgba(96, 165, 250, 0.18);
+      --stream: #34d399;
+      --stream-soft: rgba(52, 211, 153, 0.18);
+      --green-badge-bg: rgba(34, 197, 94, 0.18);
+      --green-badge-text: #4ade80;
+      --red-badge-bg: rgba(239, 68, 68, 0.18);
+      --red-badge-text: #f87171;
+      --log-bg: #0f131b;
+      --chart-grid: rgba(255, 255, 255, 0.07);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      transition: background .2s ease, color .2s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Nav (Zentra style) */
+    header {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 18px 28px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 800; font-size: 19px; letter-spacing: -0.5px;
+    }
+    .brand-logo {
+      width: 30px; height: 30px; border-radius: 9px;
+      background: linear-gradient(135deg, #f59e0b, #fb923c);
+      display: grid; place-items: center; color: #fff; font-size: 15px; font-weight: 800;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+    }
+    .nav-pills {
+      display: flex; align-items: center; gap: 4px;
+      background: var(--surface);
+      padding: 4px; border-radius: 999px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .nav-btn {
+      border: none; background: transparent; color: var(--text-2);
+      padding: 8px 18px; border-radius: 999px;
+      font-size: 13.5px; font-weight: 600; cursor: pointer;
+      transition: all .18s ease;
+    }
+    .nav-btn:hover { color: var(--text); }
+    .nav-btn.active {
+      background: var(--pill-active-bg);
+      color: var(--pill-active-text);
+    }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .icon-pill {
+      height: 38px; padding: 0 13px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); font-size: 12.5px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 8px;
+      cursor: pointer; box-shadow: var(--shadow-sm); transition: all .15s;
+    }
+    .icon-pill:hover { background: var(--surface-hover); }
+    .icon-circle {
+      width: 38px; height: 38px; border-radius: 50%; padding: 0; justify-content: center;
+      font-size: 16px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+    .dot.ok { background: #22c55e; box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2); }
+    .dot.err { background: #ef4444; box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2); }
+
+    /* Container */
+    main { max-width: 1400px; margin: 0 auto; padding: 14px 28px 56px; }
+    .hidden { display: none !important; }
+
+    /* Overview / Toolbar row */
+    .hero-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; flex-wrap: wrap; margin-bottom: 20px;
+    }
+    .hero-title { display: flex; align-items: center; gap: 12px; }
+    .hero-title h1 { font-size: 34px; font-weight: 700; letter-spacing: -0.9px; }
+    .hero-chip {
+      height: 32px; padding: 0 12px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border);
+      font-size: 12px; font-weight: 600; color: var(--text-2);
+      display: inline-flex; align-items: center; gap: 6px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Compact Control Toolbar (Zentra date-filter style) */
+    .toolbar {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .ctrl-group {
+      display: inline-flex; align-items: center; gap: 2px;
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 4px; border-radius: 14px; box-shadow: var(--shadow-sm);
+    }
+    .ctrl-label {
+      font-size: 11px; font-weight: 600; color: var(--muted);
+      padding: 0 8px 0 10px; user-select: none;
+    }
+    .seg-btn {
+      border: none; background: transparent; color: var(--text-2);
+      padding: 6px 11px; border-radius: 10px;
+      font-size: 12.5px; font-weight: 600; cursor: pointer;
+      transition: all .15s;
+    }
+    .seg-btn:hover { background: var(--surface-hover); color: var(--text); }
+    .seg-btn.active {
+      background: var(--pill-active-bg); color: var(--pill-active-text);
+    }
+    .mini-num {
+      width: 52px; border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--text); border-radius: 9px; padding: 5px 6px;
+      font-size: 12.5px; font-weight: 600; text-align: center; outline: none;
+    }
+    .mini-num:focus { border-color: var(--unary); }
+
+    .proto-chip {
+      border: 1px solid var(--border); background: var(--surface);
+      padding: 6px 12px; border-radius: 12px; font-size: 12.5px; font-weight: 600;
+      color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      transition: all .15s; box-shadow: var(--shadow-sm);
+    }
+    .proto-chip .sw { width: 8px; height: 8px; border-radius: 3px; opacity: .4; }
+    .proto-chip.active { color: var(--text); border-color: var(--border-strong); }
+    .proto-chip.active .sw { opacity: 1; }
+
+    .btn-run {
+      height: 38px; padding: 0 18px; border-radius: 14px; border: none;
+      background: var(--pill-active-bg); color: var(--pill-active-text);
+      font-size: 13px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 7px;
+      box-shadow: var(--shadow-sm); transition: transform .12s, opacity .15s;
+    }
+    .btn-run:hover:not(:disabled) { transform: translateY(-1px); opacity: 0.92; }
+    .btn-run:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-stop {
+      height: 38px; padding: 0 16px; border-radius: 14px; border: 1px solid rgba(239,68,68,0.35);
+      background: var(--red-badge-bg); color: var(--red-badge-text);
+      font-size: 13px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 7px;
+    }
+
+    /* Sub-toolbar (image preview + pcap + history) */
+    .sub-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 18px;
+    }
+    .img-strip { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .img-thumb-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 4px 12px 4px 4px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border);
+      font-size: 12.5px; font-weight: 600; color: var(--text-2);
+      cursor: pointer; transition: all .15s; box-shadow: var(--shadow-sm);
+    }
+    .img-thumb-pill img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; }
+    .img-thumb-pill.active {
+      border-color: var(--unary); color: var(--text);
+      box-shadow: 0 0 0 2px var(--unary-soft);
+    }
+
+    .pcap-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 13px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border);
+      font-size: 12.5px; font-weight: 600; color: var(--text-2);
+      cursor: pointer; user-select: none; box-shadow: var(--shadow-sm);
+    }
+    .pcap-pill input { accent-color: var(--unary); width: 15px; height: 15px; cursor: pointer; }
+
+    /* Bento Grid */
+    .bento-top {
+      display: grid; grid-template-columns: 1.75fr 1fr; gap: 18px; margin-bottom: 18px;
+    }
+    .bento-mid {
+      display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 18px; margin-bottom: 18px;
+    }
+    @media (max-width: 1080px) {
+      .bento-top, .bento-mid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      display: flex; flex-direction: column;
+    }
+    .card-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 16px; gap: 10px;
+    }
+    .card-head h2 { font-size: 17px; font-weight: 700; letter-spacing: -0.3px; }
+    .more-badge {
+      padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
+      background: var(--surface-2); color: var(--text-2); border: 1px solid var(--border);
+    }
+
+    /* Metric columns above main chart (Zentra "Initiated / Authorized / Successful") */
+    .metric-cols {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px;
+    }
+    .m-col {
+      padding: 10px 12px; border-radius: 14px; background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .m-col-label {
+      font-size: 12px; font-weight: 600; color: var(--muted);
+      display: flex; align-items: center; gap: 6px; margin-bottom: 4px;
+    }
+    .m-col-val { font-size: 23px; font-weight: 700; letter-spacing: -0.6px; }
+    .m-col-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+    /* Zentra-style bottom live drawer inside main card */
+    .live-drawer {
+      margin-top: 14px; padding: 12px 14px; border-radius: 16px;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .live-drawer-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      flex-wrap: wrap; font-size: 12.5px; font-weight: 600;
+    }
+    .prog-bar {
+      height: 6px; border-radius: 999px; background: var(--border);
+      overflow: hidden; margin: 9px 0;
+    }
+    .prog-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--unary), var(--stream));
+      transition: width .35s ease;
+    }
+    .log-mini {
+      background: var(--log-bg); border: 1px solid var(--border); border-radius: 10px;
+      padding: 8px 10px; font-family: ui-monospace, Consolas, monospace; font-size: 11.5px;
+      color: var(--text-2); max-height: 92px; overflow-y: auto; white-space: pre-wrap;
+    }
+
+    /* Right Gross-Volume style card with striped bars */
+    .hero-metric-row {
+      display: flex; align-items: baseline; gap: 10px; margin: 2px 0 18px; flex-wrap: wrap;
+    }
+    .hero-big { font-size: 38px; font-weight: 700; letter-spacing: -1.5px; line-height: 1.05; }
+    .delta-pill {
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: var(--green-badge-bg); color: var(--green-badge-text);
+    }
+    .striped-list { display: flex; flex-direction: column; gap: 15px; }
+    .card-divider {
+      height: 1px; background: var(--border); margin: 22px 0 18px;
+    }
+    .sub-section-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .sub-section-head h3 { font-size: 14.5px; font-weight: 700; letter-spacing: -0.2px; }
+    .striped-item-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      font-size: 13.5px; margin-bottom: 7px;
+    }
+    .striped-item-head span { color: var(--text-2); font-weight: 500; }
+    .striped-item-head strong { font-size: 14.5px; font-weight: 700; }
+    .striped-track {
+      height: 10px; border-radius: 999px; background: var(--surface-2);
+      overflow: hidden;
+    }
+    .striped-fill {
+      height: 100%; border-radius: 999px; transition: width .5s cubic-bezier(.22,1,.36,1);
+    }
+    .stripe-stream {
+      background: repeating-linear-gradient(-55deg, var(--stream), var(--stream) 5px, rgba(255,255,255,0.28) 5px, rgba(255,255,255,0.28) 8px);
+    }
+    .stripe-unary {
+      background: repeating-linear-gradient(-55deg, var(--unary), var(--unary) 5px, rgba(255,255,255,0.28) 5px, rgba(255,255,255,0.28) 8px);
+    }
+    .stripe-rest {
+      background: repeating-linear-gradient(-55deg, var(--rest), var(--rest) 5px, rgba(255,255,255,0.28) 5px, rgba(255,255,255,0.28) 8px);
+    }
+
+    /* Stacked middle column (Transactions + Customers style) */
+    .stack-col { display: flex; flex-direction: column; gap: 18px; }
+    .mini-stat-body {
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
+      margin-top: auto;
+    }
+    .mini-big { font-size: 34px; font-weight: 700; letter-spacing: -1.2px; line-height: 1; }
+    .mini-sub { font-size: 12px; color: var(--muted); text-align: right; }
+    .mini-sub strong { display: block; color: var(--text); font-size: 14px; margin-top: 2px; }
+    .dot-matrix { display: flex; align-items: flex-end; gap: 6px; height: 52px; }
+    .dot-col { display: flex; flex-direction: column; gap: 4px; align-items: center; }
+    .d-dot { width: 9px; height: 9px; border-radius: 50%; }
+
+    /* Zentra Signature Gradient Insights Card */
+    .insight-card {
+      position: relative; overflow: hidden; border: none; color: #ffffff;
+      background:
+        radial-gradient(circle at 88% 18%, rgba(251, 146, 60, 0.92) 0%, transparent 52%),
+        radial-gradient(circle at 12% 92%, rgba(29, 78, 216, 0.96) 0%, transparent 58%),
+        linear-gradient(135deg, #64748b 0%, #3b82f6 52%, #1d4ed8 100%);
+      justify-content: space-between;
+      min-height: 290px;
+    }
+    .insight-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255, 255, 255, 0.18); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      width: fit-content;
+    }
+    .insight-big { font-size: 52px; font-weight: 700; letter-spacing: -2px; line-height: 1.05; margin: 18px 0 10px; }
+    .insight-headline { font-size: 17px; font-weight: 600; line-height: 1.35; margin-bottom: 8px; }
+    .insight-desc { font-size: 12.5px; opacity: 0.88; line-height: 1.45; }
+    .insight-dots { display: flex; gap: 6px; margin-top: 18px; }
+    .i-bar {
+      flex: 1; height: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.28);
+      border: none; cursor: pointer; transition: background .2s;
+    }
+    .i-bar.active { background: #ffffff; }
+
+    /* Charts */
+    .chart-box { position: relative; height: 225px; width: 100%; }
+    .chart-box-sm { position: relative; height: 195px; width: 100%; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 11px 12px; text-align: right; border-bottom: 1px solid var(--border); }
+    th:first-child, td:first-child { text-align: left; }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: var(--surface-2); }
+    .tag-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    }
+    .tag-rest { background: var(--rest-soft); color: var(--rest); }
+    .tag-grpc_unary { background: var(--unary-soft); color: var(--unary); }
+    .tag-grpc_stream { background: var(--stream-soft); color: var(--stream); }
+
+    .hist-strip { display: flex; gap: 6px; flex-wrap: wrap; }
+    .hist-btn {
+      padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text-2); font-size: 12px; font-weight: 600;
+      cursor: pointer;
+    }
+    .hist-btn.active { background: var(--pill-active-bg); color: var(--pill-active-text); border-color: transparent; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    @media (max-width: 960px) { .two-col { grid-template-columns: 1fr; } }
+
+    /* Tooltips */
+    .tip {
+      display: inline-flex; align-items: center; gap: 4px;
+      cursor: help;
+    }
+    .tip-q {
+      display: inline-grid; place-items: center;
+      width: 15px; height: 15px; border-radius: 50%;
+      font-size: 10px; font-weight: 700; line-height: 1;
+      background: var(--surface-2); color: var(--muted);
+      border: 1px solid var(--border-strong);
+      vertical-align: middle; flex-shrink: 0;
+      transition: all .15s;
+    }
+    .tip:hover .tip-q, [data-tip]:hover .tip-q {
+      background: var(--pill-active-bg); color: var(--pill-active-text);
+      border-color: transparent;
+    }
+    th[data-tip] { cursor: help; }
+    th[data-tip] span { border-bottom: 1px dotted var(--muted); padding-bottom: 1px; }
+    #globalTooltip {
+      position: fixed; z-index: 9999; pointer-events: none;
+      max-width: 280px; padding: 10px 13px; border-radius: 12px;
+      background: #18181b; color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+      font-size: 12px; line-height: 1.48; font-weight: 400;
+      opacity: 0; transform: translateY(4px);
+      transition: opacity .15s ease, transform .15s ease;
+    }
+    [data-theme="dark"] #globalTooltip {
+      background: #f8fafc; color: #0f172a;
+      border-color: rgba(15, 23, 42, 0.12);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    }
+    #globalTooltip.show { opacity: 1; transform: translateY(0); }
+    #globalTooltip strong { display: block; font-size: 12.5px; margin-bottom: 3px; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav-pills">
+      <button class="nav-btn active" id="navLive" onclick="switchTab('live')">Canlı Test (k6)</button>
+      <button class="nav-btn" id="navSaved" onclick="switchTab('saved')">9. Hafta Sonuçları</button>
+    </nav>
+
+    <div class="header-actions">
+      <div class="icon-pill" title="Docker Engine Durumu">
+        <span class="dot" id="dockerDot"></span>
+        <span id="dockerText">Docker...</span>
+      </div>
+      <button class="icon-pill icon-circle" id="themeBtn" onclick="toggleTheme()" title="Açık / Koyu Tema" aria-label="Tema Değiştir"></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== TAB 1: CANLI TEST ==================== -->
+    <section id="tab-live">
+      <div class="hero-row">
+        <div class="hero-title">
+          <h1>Genel Bakış</h1>
+          <span class="hero-chip" id="cfgSummaryChip">1 MB · 1 VU · 10s</span>
+        </div>
+
+        <div class="toolbar">
+          <div class="ctrl-group">
+            <span class="ctrl-label tip" data-tip-title="VU - Virtual User (Sanal Kullanıcı)" data-tip="k6'nın sunucuya aynı anda paralel olarak fotoğraf gönderen eşzamanlı kullanıcı sayısıdır. Örn. 10 VU = aynı anda 10 kişi durmadan yükleme yapar.">VU <span class="tip-q">?</span></span>
+            <button class="seg-btn active" data-vu="1" onclick="selectVU(1)">1</button>
+            <button class="seg-btn" data-vu="10" onclick="selectVU(10)">10</button>
+            <button class="seg-btn" data-vu="50" onclick="selectVU(50)">50</button>
+            <input type="number" id="vuInput" class="mini-num" value="1" min="1" max="100" oninput="syncVU()" />
+          </div>
+
+          <div class="ctrl-group">
+            <span class="ctrl-label tip" data-tip-title="Test Süresi (Saniye)" data-tip="Seçilen VU sayısı boyunca k6'nın kesintisiz yük üreteceği toplam süredir (öncesinde 3 sn ısınma turu yapılır).">Süre <span class="tip-q">?</span></span>
+            <button class="seg-btn" data-dur="5" onclick="selectDur(5)">5s</button>
+            <button class="seg-btn active" data-dur="10" onclick="selectDur(10)">10s</button>
+            <button class="seg-btn" data-dur="20" onclick="selectDur(20)">20s</button>
+            <input type="number" id="durInput" class="mini-num" value="10" min="3" max="60" oninput="syncDur()" />
+          </div>
+
+          <button class="btn-run" id="startBtn" onclick="startRun()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+            Testi Başlat
+          </button>
+          <button class="btn-stop hidden" id="stopBtn" onclick="stopRun()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
+            Durdur
+          </button>
+        </div>
+      </div>
+
+      <!-- Sub-bar: Image selector + Protocols + Pcap -->
+      <div class="sub-bar">
+        <div class="img-strip">
+          <div class="img-thumb-pill active" data-size="1" onclick="selectSize(1)">
+            <img src="/data/image_1mb.jpg" alt="1 MB" /> 1 MB Kaplan
+          </div>
+          <div class="img-thumb-pill" data-size="5" onclick="selectSize(5)">
+            <img src="/data/image_5mb.jpg" alt="5 MB" /> 5 MB Kaplan
+          </div>
+          <div class="img-thumb-pill" data-size="10" onclick="selectSize(10)">
+            <img src="/data/image_10mb.jpg" alt="10 MB" /> 10 MB Kaplan
+          </div>
+        </div>
+
+        <div class="img-strip">
+          <button class="proto-chip active" data-proto="rest" onclick="toggleProto('rest')" data-tip-title="REST (Base64)" data-tip="Fotoğrafı JSON içinde Base64 metnine çevirerek HTTP/1.1 üzerinden gönderir. Metin kodlaması veriyi ~%33.3 büyütür.">
+            <span class="sw" style="background:var(--rest)"></span> REST (Base64)
+          </button>
+          <button class="proto-chip active" data-proto="grpc_unary" onclick="toggleProto('grpc_unary')" data-tip-title="gRPC Unary" data-tip="Fotoğrafın tamamını tek mesajda ham bayt (binary) olarak HTTP/2 + Protobuf üzerinden gönderir.">
+            <span class="sw" style="background:var(--unary)"></span> gRPC Unary
+          </button>
+          <button class="proto-chip active" data-proto="grpc_stream" onclick="toggleProto('grpc_stream')" data-tip-title="gRPC Stream (Akış)" data-tip="Fotoğrafı 64 KB'lık parçalar (chunk) halinde gönderir. Sunucu tamamını RAM'de biriktirmeden işlediği için bellek tüketimi çok düşüktür.">
+            <span class="sw" style="background:var(--stream)"></span> gRPC Stream
+          </button>
+          <label class="pcap-pill" data-tip-title="Wireshark (pcap - Packet Capture)" data-tip="Ağ kartından geçen gerçek TCP/IP paketlerini tcpdump ile yakalar. Base64'ün +%33.3 ağ ek yükünü kablo düzeyinde ölçer (+15s/protokol).">
+            <input type="checkbox" id="pcapToggle" /> Wireshark (pcap) <span class="tip-q">?</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- History strip -->
+      <div class="hist-strip hidden" id="historyBar" style="margin-bottom:16px"></div>
+
+      <!-- BENTO ROW 1: Main Chart + Striped RAM/Resource Card -->
+      <div class="bento-top">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="tip" data-tip-title="p50 & p95 Gecikme ve Verim" data-tip="p50 (medyan): isteklerin %50'sinin altında kaldığı tipik süre. p95: isteklerin %95'inin altında kaldığı süre (yoğun yükteki kuyruk gecikmesi).">Gecikme & Verim Karşılaştırması <span class="tip-q">?</span></h2>
+            <span class="more-badge" id="liveRunBadge">Önizleme: 9. Hafta 1 MB / 1 VU</span>
+          </div>
+
+          <div class="metric-cols" id="topMetricCols">
+            <div class="m-col">
+              <div class="m-col-label"><span class="sw" style="width:8px;height:8px;border-radius:3px;background:var(--rest)"></span> REST (Base64)</div>
+              <div class="m-col-val" id="colRestVal">-</div>
+              <div class="m-col-sub" id="colRestSub">p95 gecikme · req/s</div>
+            </div>
+            <div class="m-col">
+              <div class="m-col-label"><span class="sw" style="width:8px;height:8px;border-radius:3px;background:var(--unary)"></span> gRPC Unary</div>
+              <div class="m-col-val" id="colUnaryVal">-</div>
+              <div class="m-col-sub" id="colUnarySub">p95 gecikme · req/s</div>
+            </div>
+            <div class="m-col">
+              <div class="m-col-label"><span class="sw" style="width:8px;height:8px;border-radius:3px;background:var(--stream)"></span> gRPC Stream</div>
+              <div class="m-col-val" id="colStreamVal">-</div>
+              <div class="m-col-sub" id="colStreamSub">p95 gecikme · req/s</div>
+            </div>
+          </div>
+
+          <div class="chart-box"><canvas id="chartMain"></canvas></div>
+
+          <!-- Zentra-style sleek bottom drawer for live execution -->
+          <div class="live-drawer">
+            <div class="live-drawer-top">
+              <span id="phaseText">Hazır - Yukarıdan ayarları seçip "Testi Başlat" butonuna basın.</span>
+              <span style="color:var(--muted)" id="liveStatsText">CPU: - · RAM: -</span>
+            </div>
+            <div class="prog-bar"><div class="prog-fill" id="progressFill"></div></div>
+            <div class="log-mini" id="logBox">Canlı k6 & Docker logları test başladığında burada akacaktır.</div>
+          </div>
+        </div>
+
+        <!-- Right Card: Gross Volume style -> Peak RAM & Striped Bars -->
+        <div class="card">
+          <div class="card-head">
+            <h2 class="tip" data-tip-title="Sunucu Tepe RAM (MB)" data-tip="Test boyunca Docker sunucu konteynerinin ulaştığı en yüksek bellek kullanımıdır (docker stats). Düşük olması daha iyidir.">Sunucu Bellek (Tepe RAM) <span class="tip-q">?</span></h2>
+            <span class="more-badge">Limit: 2 GB</span>
+          </div>
+          <div class="hero-metric-row">
+            <div class="hero-big" id="ramHeroVal">-</div>
+            <span class="delta-pill" id="ramHeroBadge">En düşük</span>
+          </div>
+
+          <div class="striped-list" id="ramStripedList">
+            <div>
+              <div class="striped-item-head"><span>gRPC Stream</span><strong id="ramStreamTxt">-</strong></div>
+              <div class="striped-track"><div class="striped-fill stripe-stream" id="ramStreamBar" style="width:0%"></div></div>
+            </div>
+            <div>
+              <div class="striped-item-head"><span>gRPC Unary</span><strong id="ramUnaryTxt">-</strong></div>
+              <div class="striped-track"><div class="striped-fill stripe-unary" id="ramUnaryBar" style="width:0%"></div></div>
+            </div>
+            <div>
+              <div class="striped-item-head"><span>REST (Base64)</span><strong id="ramRestTxt">-</strong></div>
+              <div class="striped-track"><div class="striped-fill stripe-rest" id="ramRestBar" style="width:0%"></div></div>
+            </div>
+          </div>
+
+          <div class="card-divider"></div>
+
+          <div class="sub-section-head">
+            <h3 class="tip" data-tip-title="Ortalama Sunucu CPU (%)" data-tip="Test boyunca Docker konteynerinin harcadığı ortalama işlemci yüzdesi (1.0 CPU limiti = %100).">Ortalama CPU Kullanımı <span class="tip-q">?</span></h3>
+            <span class="more-badge">Limit: 1.0 CPU</span>
+          </div>
+          <div class="striped-list">
+            <div>
+              <div class="striped-item-head"><span>gRPC Unary</span><strong id="cpuUnaryTxt">-</strong></div>
+              <div class="striped-track"><div class="striped-fill stripe-unary" id="cpuUnaryBar" style="width:0%"></div></div>
+            </div>
+            <div>
+              <div class="striped-item-head"><span>gRPC Stream</span><strong id="cpuStreamTxt">-</strong></div>
+              <div class="striped-track"><div class="striped-fill stripe-stream" id="cpuStreamBar" style="width:0%"></div></div>
+            </div>
+            <div>
+              <div class="striped-item-head"><span>REST (Base64)</span><strong id="cpuRestTxt">-</strong></div>
+              <div class="striped-track"><div class="striped-fill stripe-rest" id="cpuRestBar" style="width:0%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BENTO ROW 2: CPU Cost Chart + 2 Stacked Mini Cards + Gradient Insights Card -->
+      <div class="bento-mid">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="tip" data-tip-title="İstek Başına CPU (ms)" data-tip="Sunucunun tek bir fotoğrafı işlemek için harcadığı işlemci süresidir (Ort. CPU % / Verim). Farklı yüklerde adil karşılaştırma sağlar; düşük daha iyidir.">İstek Başına CPU (ms) <span class="tip-q">?</span></h2>
+            <span class="more-badge" id="cpuWinBadge">-</span>
+          </div>
+          <div class="chart-box-sm"><canvas id="chartCpu"></canvas></div>
+        </div>
+
+        <div class="stack-col">
+          <div class="card" style="flex:1">
+            <div class="card-head">
+              <h2 class="tip" data-tip-title="Ağ Ek Yükü (Overhead)" data-tip="Ham fotoğraf boyutuna göre ağdan fazladan gönderilen veri yüzdesidir. Base64 her 3 baytı 4 karaktere çevirdiği için ~%33.3 şişme oluşturur.">Ağ Ek Yükü (Base64 vs Binary) <span class="tip-q">?</span></h2>
+              <span class="more-badge" id="netSourceBadge">pcap</span>
+            </div>
+            <div class="mini-stat-body">
+              <div>
+                <div class="mini-big" id="netBigVal">+33.4%</div>
+              </div>
+              <div class="dot-matrix" id="netDotMatrix"></div>
+              <div class="mini-sub">
+                gRPC vs REST
+                <strong id="netSubTxt">1.05 vs 1.40 MB</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="flex:1">
+            <div class="card-head">
+              <h2 class="tip" data-tip-title="Verim - Throughput (req/s)" data-tip="Sunucunun saniyede başarıyla tamamladığı fotoğraf yükleme sayısıdır (RPS). Yüksek olması daha iyidir.">Toplam Verim (En Yüksek) <span class="tip-q">?</span></h2>
+              <span class="more-badge" id="errBadge">Hata: %0</span>
+            </div>
+            <div class="mini-stat-body">
+              <div class="mini-big" id="rpsBigVal">-</div>
+              <div class="dot-matrix" id="rpsDotMatrix"></div>
+              <div class="mini-sub">
+                Lider protokol
+                <strong id="rpsSubTxt">-</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Zentra Signature Gradient Insights Card -->
+        <div class="card insight-card">
+          <div class="insight-pill">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+            Öne Çıkan Bulgu
+          </div>
+          <div>
+            <div class="insight-big" id="insightBig">-</div>
+            <div class="insight-headline" id="insightTitle">Test sonuçları analiz ediliyor...</div>
+            <div class="insight-desc" id="insightDesc">Protokoller arasındaki RAM, CPU ve ağ baytı farkları otomatik hesaplanır.</div>
+          </div>
+          <div class="insight-dots">
+            <button class="i-bar active" onclick="showInsight(0)"></button>
+            <button class="i-bar" onclick="showInsight(1)"></button>
+            <button class="i-bar" onclick="showInsight(2)"></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BENTO ROW 3: Detailed Comparison Table -->
+      <div class="card">
+        <div class="card-head">
+          <h2>Detaylı Karşılaştırma Tablosu</h2>
+          <span class="more-badge" id="tableMetaBadge">-</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Protokol</th>
+                <th>İstek</th>
+                <th data-tip-title="p50 - Medyan Gecikme" data-tip="İsteklerin %50'sinin altında tamamlandığı tipik süredir (ms)."><span>p50 (ms)</span></th>
+                <th data-tip-title="p95 - 95. Yüzdelik Gecikme" data-tip="İsteklerin %95'i bu sürenin altında biter; sadece en yavaş %5 bunu aşar (kuyruk gecikmesi)."><span>p95 (ms)</span></th>
+                <th data-tip-title="Verim (req/s - RPS)" data-tip="Saniyede başarıyla tamamlanan istek sayısıdır. Yüksek olması daha iyidir."><span>Verim (req/s)</span></th>
+                <th data-tip-title="Ortalama CPU (%)" data-tip="Test boyunca sunucu konteynerinin kullandığı ortalama işlemci yüzdesidir (1.0 CPU = %100)."><span>Ort. CPU (%)</span></th>
+                <th data-tip-title="İstek Başına CPU (ms)" data-tip="Tek bir isteğin sunucuda harcadığı işlemci süresidir (Ort. CPU % / Verim). Düşük olması daha iyidir."><span>CPU/İstek (ms)</span></th>
+                <th data-tip-title="Tepe RAM (MB)" data-tip="Test sırasında sunucu konteynerinin ulaştığı en yüksek bellek kullanımıdır."><span>Tepe RAM (MB)</span></th>
+                <th data-tip-title="Gönderilen Veri (MB/istek)" data-tip="k6 istemcisinden her bir istekte sunucuya gönderilen ortalama veri miktarıdır."><span>Gönderilen (MB/istek)</span></th>
+                <th>Hata (%)</th>
+              </tr>
+            </thead>
+            <tbody id="liveTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 9. HAFTA KAYITLI SONUÇLAR ==================== -->
+    <section id="tab-saved" class="hidden">
+      <div class="hero-row">
+        <div class="hero-title">
+          <h1>9. Hafta Kayıtlı Sonuçlar</h1>
+          <span class="hero-chip">54 k6 Koşusu · 9 Pcap · 18 Python Testi</span>
+        </div>
+        <div class="toolbar">
+          <div class="ctrl-group">
+            <span class="ctrl-label">Boyut</span>
+            <button class="seg-btn active" data-fsize="1" onclick="setSavedSize(1)">1 MB</button>
+            <button class="seg-btn" data-fsize="5" onclick="setSavedSize(5)">5 MB</button>
+            <button class="seg-btn" data-fsize="10" onclick="setSavedSize(10)">10 MB</button>
+          </div>
+          <div class="ctrl-group">
+            <span class="ctrl-label tip" data-tip-title="VU - Virtual User (Sanal Kullanıcı)" data-tip="Aynı anda sunucuya paralel istek atan eşzamanlı kullanıcı sayısı (1, 10 veya 50 VU).">VU <span class="tip-q">?</span></span>
+            <button class="seg-btn active" data-fvu="all" onclick="setSavedVU('all')">Tümü</button>
+            <button class="seg-btn" data-fvu="1" onclick="setSavedVU(1)">1</button>
+            <button class="seg-btn" data-fvu="10" onclick="setSavedVU(10)">10</button>
+            <button class="seg-btn" data-fvu="50" onclick="setSavedVU(50)">50</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="two-col" style="margin-bottom:18px">
+        <div class="card">
+          <div class="card-head"><h2 class="tip" data-tip-title="p95 Gecikme (95. Yüzdelik)" data-tip="İsteklerin %95'inin altında tamamlandığı süredir. Yoğun yük altında kullanıcıların yaşadığı kuyruk gecikmesini gösterir.">p95 Gecikme (ms) <span class="tip-q">?</span></h2><span class="more-badge">Düşük daha iyi</span></div>
+          <div class="chart-box"><canvas id="sChartLat"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2 class="tip" data-tip-title="Verim - Throughput (req/sn)" data-tip="Sunucunun saniyede başarıyla tamamladığı toplam fotoğraf yükleme sayısıdır.">Verim (req/sn) <span class="tip-q">?</span></h2><span class="more-badge">Yüksek daha iyi</span></div>
+          <div class="chart-box"><canvas id="sChartRps"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2 class="tip" data-tip-title="İstek Başına CPU (ms)" data-tip="Tek bir fotoğrafı işlemek için sunucuda harcanan CPU süresidir (Ort. CPU % / Verim).">İstek Başına CPU (ms) <span class="tip-q">?</span></h2><span class="more-badge">Düşük daha iyi</span></div>
+          <div class="chart-box"><canvas id="sChartCpu"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2 class="tip" data-tip-title="Tepe RAM (MB)" data-tip="Test boyunca sunucu konteynerinin ulaştığı en yüksek bellek kullanımıdır (docker stats).">Tepe RAM (MB) <span class="tip-q">?</span></h2><span class="more-badge">Düşük daha iyi</span></div>
+          <div class="chart-box"><canvas id="sChartRam"></canvas></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:18px">
+        <div class="card-head"><h2>Yük Testi Özet Tablosu</h2><span class="more-badge">results/summary.csv</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Protokol</th><th>Boyut</th>
+                <th data-tip-title="VU - Virtual User" data-tip="Aynı anda paralel istek atan eşzamanlı kullanıcı sayısı."><span>VU</span></th>
+                <th data-tip-title="Yüklenen Fotoğraf (İstek)" data-tip="10 saniyelik test boyunca başarıyla yüklenen ortalama fotoğraf (istek) sayısı."><span>Fotoğraf</span></th>
+                <th data-tip-title="p50 - Medyan Gecikme" data-tip="İsteklerin %50'sinin altında kaldığı tipik süre (ms)."><span>p50 (ms)</span></th>
+                <th data-tip-title="p95 - 95. Yüzdelik Gecikme" data-tip="İsteklerin %95'inin altında kaldığı süre (ms); en yavaş %5 bunu aşar."><span>p95 (ms)</span></th>
+                <th data-tip-title="Verim (req/s)" data-tip="Saniyede tamamlanan istek sayısı (RPS)."><span>Verim (req/s)</span></th>
+                <th data-tip-title="Ortalama CPU (%)" data-tip="Test boyunca sunucu konteynerinin ortalama işlemci kullanımı."><span>Ort. CPU (%)</span></th>
+                <th data-tip-title="İstek Başına CPU (ms)" data-tip="Tek bir isteğin sunucuya mal ettiği CPU süresi (ms)."><span>CPU/İstek (ms)</span></th>
+                <th data-tip-title="Tepe RAM (MB)" data-tip="Sunucu konteynerinin ulaştığı en yüksek bellek kullanımı."><span>Tepe RAM (MB)</span></th>
+              </tr>
+            </thead>
+            <tbody id="savedLoadBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head"><h2 class="tip" data-tip-title="Wireshark (pcap - Packet Capture)" data-tip="Ağ kartından geçen gerçek paketlerin kaydı. TCP Yükü uygulama verisi, Wire ise TCP/IP/Ethernet başlıkları dahil kablodaki toplam veridir.">Wireshark (pcap) Ağ Ek Yükü <span class="tip-q">?</span></h2><span class="more-badge">TCP Payload</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Protokol</th><th>Boyut</th><th data-tip-title="TCP Yükü (c2s)" data-tip="İstemciden sunucuya gönderilen gerçek TCP uygulama verisi (MB/istek)."><span>TCP (MB)</span></th><th data-tip-title="Wire Baytı" data-tip="Ethernet, IP ve TCP başlıkları dahil ağ kablosundan geçen toplam veri (MB/istek)."><span>Wire (MB)</span></th><th data-tip-title="Ek Yük (Overhead %)" data-tip="Ham fotoğraf boyutuna göre fazladan taşınan veri oranı. Base64'te ~+%33.3'tür."><span>Ek Yük</span></th></tr></thead>
+              <tbody id="savedPcapBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2 class="tip" data-tip-title="Python İstemci Gecikmesi" data-tip="k6'nın iç Base64 dönüşüm yanlılığını ortadan kaldırmak için Python istemcisiyle yapılan adil gecikme ölçümü (REST istemci Base64 kodlama süresini içerir).">Python İstemci Gecikmesi <span class="tip-q">?</span></h2><span class="more-badge">Base64 dahil</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Yol</th><th>Boyut</th><th>Eşzamanlı</th><th data-tip-title="p50 - Medyan" data-tip="İsteklerin %50'sinin altında kaldığı süre (ms)."><span>p50 (ms)</span></th><th data-tip-title="p95 - 95. Yüzdelik" data-tip="İsteklerin %95'inin altında kaldığı süre (ms)."><span>p95 (ms)</span></th><th data-tip-title="Verim (req/s)" data-tip="Saniyede tamamlanan istek sayısı."><span>req/s</span></th></tr></thead>
+              <tbody id="savedPyBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const state = {
+      size_mb: 1,
+      protos: new Set(['rest', 'grpc_unary', 'grpc_stream']),
+      vus: 1,
+      duration_s: 10,
+      lastRunId: null,
+      history: [],
+      selectedHistoryIdx: 0,
+      currentRecord: null,
+      insights: [],
+      insightIdx: 0,
+      savedData: null,
+      savedSize: 1,
+      savedVU: 'all',
+    };
+    const charts = {};
+
+    function getThemeColors() {
+      const s = getComputedStyle(document.documentElement);
+      return {
+        rest: s.getPropertyValue('--rest').trim(),
+        grpc_unary: s.getPropertyValue('--unary').trim(),
+        grpc_stream: s.getPropertyValue('--stream').trim(),
+        muted: s.getPropertyValue('--muted').trim(),
+        grid: s.getPropertyValue('--chart-grid').trim(),
+      };
+    }
+
+    const ICON_SUN = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
+    const ICON_MOON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('protobench_theme', theme);
+      document.getElementById('themeBtn').innerHTML = theme === 'dark' ? ICON_SUN : ICON_MOON;
+      const c = getThemeColors();
+      Chart.defaults.color = c.muted;
+      Chart.defaults.borderColor = c.grid;
+      if (state.currentRecord && !document.getElementById('tab-live').classList.contains('hidden')) renderLiveRecord(state.currentRecord);
+      if (state.savedData && !document.getElementById('tab-saved').classList.contains('hidden')) renderSaved();
+    }
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute('data-theme') || 'light';
+      applyTheme(cur === 'dark' ? 'light' : 'dark');
+    }
+
+    function updateCfgChip() {
+      document.getElementById('cfgSummaryChip').textContent =
+        `${state.size_mb} MB · ${state.vus} VU · ${state.duration_s}s`;
+    }
+
+    function switchTab(tab) {
+      document.getElementById('navLive').classList.toggle('active', tab === 'live');
+      document.getElementById('navSaved').classList.toggle('active', tab === 'saved');
+      document.getElementById('tab-live').classList.toggle('hidden', tab !== 'live');
+      document.getElementById('tab-saved').classList.toggle('hidden', tab !== 'saved');
+      if (tab === 'saved') {
+        if (!state.savedData) loadSaved();
+        else renderSaved();
+      } else if (state.currentRecord) {
+        renderLiveRecord(state.currentRecord);
+      }
+    }
+
+    function selectSize(s) {
+      state.size_mb = s;
+      document.querySelectorAll('.img-thumb-pill').forEach(el => el.classList.toggle('active', Number(el.dataset.size) === s));
+      updateCfgChip();
+    }
+    function toggleProto(p) {
+      if (state.protos.has(p) && state.protos.size === 1) return;
+      if (state.protos.has(p)) state.protos.delete(p); else state.protos.add(p);
+      document.querySelectorAll('.proto-chip').forEach(el => el.classList.toggle('active', state.protos.has(el.dataset.proto)));
+    }
+    function selectVU(v) {
+      state.vus = v;
+      document.getElementById('vuInput').value = v;
+      document.querySelectorAll('[data-vu]').forEach(b => b.classList.toggle('active', Number(b.dataset.vu) === v));
+      updateCfgChip();
+    }
+    function syncVU() {
+      const v = Math.max(1, Math.min(100, parseInt(document.getElementById('vuInput').value) || 1));
+      state.vus = v;
+      document.querySelectorAll('[data-vu]').forEach(b => b.classList.toggle('active', Number(b.dataset.vu) === v));
+      updateCfgChip();
+    }
+    function selectDur(d) {
+      state.duration_s = d;
+      document.getElementById('durInput').value = d;
+      document.querySelectorAll('[data-dur]').forEach(b => b.classList.toggle('active', Number(b.dataset.dur) === d));
+      updateCfgChip();
+    }
+    function syncDur() {
+      const d = Math.max(3, Math.min(60, parseInt(document.getElementById('durInput').value) || 10));
+      state.duration_s = d;
+      document.querySelectorAll('[data-dur]').forEach(b => b.classList.toggle('active', Number(b.dataset.dur) === d));
+      updateCfgChip();
+    }
+
+    async function startRun() {
+      const payload = {
+        protos: ['rest', 'grpc_unary', 'grpc_stream'].filter(p => state.protos.has(p)),
+        size_mb: state.size_mb,
+        vus: state.vus,
+        duration_s: state.duration_s,
+        warmup_s: 3,
+        include_pcap: document.getElementById('pcapToggle').checked,
+      };
+      const res = await fetch('/api/run', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({ detail: 'Başlatılamadı' }));
+        alert(err.detail || 'Test başlatılamadı');
+        return;
+      }
+      pollStatus();
+    }
+
+    async function stopRun() {
+      await fetch('/api/stop', { method: 'POST' });
+    }
+
+    function upsertChart(id, cfg) {
+      if (charts[id]) charts[id].destroy();
+      cfg.options = cfg.options || {};
+      cfg.options.animation = false;
+      charts[id] = new Chart(document.getElementById(id), cfg);
+    }
+
+    function renderDotMatrix(elId, values, color) {
+      const max = Math.max(...values, 1);
+      document.getElementById(elId).innerHTML = values.map(v => {
+        const count = Math.max(1, Math.round((v / max) * 4));
+        let dots = '';
+        for (let i = 0; i < count; i++) {
+          const op = (0.35 + (i / Math.max(count, 1)) * 0.65).toFixed(2);
+          dots += `<span class="d-dot" style="background:${color};opacity:${op}"></span>`;
+        }
+        return `<div class="dot-col">${dots}</div>`;
+      }).join('');
+    }
+
+    function buildInsights(rows) {
+      const byP = Object.fromEntries(rows.map(r => [r.proto, r]));
+      const list = [];
+      if (byP.rest && byP.grpc_stream && byP.rest.ram_peak_mb && byP.grpc_stream.ram_peak_mb) {
+        const pct = Math.round((1 - byP.grpc_stream.ram_peak_mb / byP.rest.ram_peak_mb) * 100);
+        list.push({
+          big: pct >= 0 ? `-%${pct}` : `+%${Math.abs(pct)}`,
+          title: `gRPC Stream, REST'e göre %${Math.abs(pct)} ${pct >= 0 ? 'daha az' : 'daha fazla'} RAM kullandı`,
+          desc: `Stream parça parça aktarım yaptığı için tepe bellek ${byP.grpc_stream.ram_peak_mb} MB'da kalırken REST ${byP.rest.ram_peak_mb} MB'a çıktı.`,
+        });
+      }
+      if (byP.rest && byP.grpc_unary && byP.rest.cpu_ms_per_req && byP.grpc_unary.cpu_ms_per_req) {
+        const ratio = (byP.rest.cpu_ms_per_req / byP.grpc_unary.cpu_ms_per_req).toFixed(1);
+        list.push({
+          big: `${ratio}×`,
+          title: `gRPC Unary, istek başına ${ratio}× daha az CPU harcadı`,
+          desc: `Base64 çözme maliyeti olmadığı için gRPC Unary ${byP.grpc_unary.cpu_ms_per_req} ms/istek, REST ise ${byP.rest.cpu_ms_per_req} ms/istek CPU tüketti.`,
+        });
+      }
+      const bestRps = [...rows].sort((a, b) => b.throughput_rps - a.throughput_rps)[0];
+      list.push({
+        big: '+%33.4',
+        title: `REST Base64 ağda her istekte %33.4 fazladan veri taşır`,
+        desc: `Bu koşuda en yüksek verimi ${bestRps.throughput_rps} req/s ile ${bestRps.label} elde etti.`,
+      });
+      state.insights = list;
+      showInsight(0);
+    }
+
+    function showInsight(idx) {
+      if (!state.insights.length) return;
+      state.insightIdx = idx % state.insights.length;
+      const item = state.insights[state.insightIdx];
+      document.getElementById('insightBig').textContent = item.big;
+      document.getElementById('insightTitle').textContent = item.title;
+      document.getElementById('insightDesc').textContent = item.desc;
+      document.querySelectorAll('.i-bar').forEach((b, i) => b.classList.toggle('active', i === state.insightIdx));
+    }
+
+    function renderLiveRecord(rec) {
+      if (!rec || !rec.results || !rec.results.length) return;
+      state.currentRecord = rec;
+      const c = getThemeColors();
+      const rows = rec.results;
+      const cfg = rec.config;
+      const byP = Object.fromEntries(rows.map(r => [r.proto, r]));
+
+      document.getElementById('liveRunBadge').textContent = rec.isPreview
+        ? `Önizleme: 9. Hafta · ${cfg.size_mb} MB / ${cfg.vus} VU`
+        : `Canlı Koşu · ${cfg.size_mb} MB / ${cfg.vus} VU · ${rec.elapsed_s}s`;
+      document.getElementById('tableMetaBadge').textContent =
+        `${cfg.size_mb} MB · ${cfg.vus} VU · ${cfg.duration_s}s`;
+
+      // Top 3 columns
+      const fillCol = (p, vId, sId) => {
+        const r = byP[p];
+        document.getElementById(vId).textContent = r ? `${r.lat_p95_ms} ms` : '-';
+        document.getElementById(sId).textContent = r ? `p50: ${r.lat_p50_ms}ms · ${r.throughput_rps} req/s` : 'Seçilmedi';
+      };
+      fillCol('rest', 'colRestVal', 'colRestSub');
+      fillCol('grpc_unary', 'colUnaryVal', 'colUnarySub');
+      fillCol('grpc_stream', 'colStreamVal', 'colStreamSub');
+
+      // Main Chart (p50 + p95 grouped bars)
+      const labels = rows.map(r => r.label);
+      const colors = rows.map(r => c[r.proto]);
+      upsertChart('chartMain', {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            { label: 'p50 (ms)', data: rows.map(r => r.lat_p50_ms), backgroundColor: colors.map(x => x + '55'), borderColor: colors, borderWidth: 1.5, borderRadius: 0 },
+            { label: 'p95 (ms)', data: rows.map(r => r.lat_p95_ms), backgroundColor: colors, borderRadius: 0 },
+          ],
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { position: 'top', align: 'end', labels: { boxWidth: 10, usePointStyle: true } } },
+          scales: { x: { grid: { display: false } }, y: { beginAtZero: true } },
+        },
+      });
+
+      // Right RAM card (Striped Bars)
+      const ramRows = rows.filter(r => r.ram_peak_mb != null);
+      const maxRam = Math.max(...ramRows.map(r => r.ram_peak_mb), 1);
+      const minRam = ramRows.length ? [...ramRows].sort((a, b) => a.ram_peak_mb - b.ram_peak_mb)[0] : null;
+      document.getElementById('ramHeroVal').textContent = minRam ? `${minRam.ram_peak_mb} MB` : '-';
+      document.getElementById('ramHeroBadge').textContent = minRam ? `▼ En düşük: ${minRam.label}` : '-';
+
+      const setBar = (p, txtId, barId) => {
+        const r = byP[p];
+        if (r && r.ram_peak_mb != null) {
+          document.getElementById(txtId).textContent = `${r.ram_peak_mb} MB`;
+          document.getElementById(barId).style.width = `${Math.max(8, (r.ram_peak_mb / maxRam) * 100)}%`;
+        } else {
+          document.getElementById(txtId).textContent = '-';
+          document.getElementById(barId).style.width = '0%';
+        }
+      };
+      setBar('grpc_stream', 'ramStreamTxt', 'ramStreamBar');
+      setBar('grpc_unary', 'ramUnaryTxt', 'ramUnaryBar');
+      setBar('rest', 'ramRestTxt', 'ramRestBar');
+
+      const setCpuBar = (p, txtId, barId) => {
+        const r = byP[p];
+        if (r && r.cpu_avg_pct != null) {
+          document.getElementById(txtId).textContent = `%${r.cpu_avg_pct}`;
+          document.getElementById(barId).style.width = `${Math.max(6, Math.min(100, r.cpu_avg_pct))}%`;
+        } else {
+          document.getElementById(txtId).textContent = '-';
+          document.getElementById(barId).style.width = '0%';
+        }
+      };
+      setCpuBar('grpc_unary', 'cpuUnaryTxt', 'cpuUnaryBar');
+      setCpuBar('grpc_stream', 'cpuStreamTxt', 'cpuStreamBar');
+      setCpuBar('rest', 'cpuRestTxt', 'cpuRestBar');
+
+      // CPU Chart
+      const cpuBest = [...rows].filter(r => r.cpu_ms_per_req != null).sort((a, b) => a.cpu_ms_per_req - b.cpu_ms_per_req)[0];
+      document.getElementById('cpuWinBadge').textContent = cpuBest ? `En iyi: ${cpuBest.label}` : '-';
+      upsertChart('chartCpu', {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [{ label: 'CPU ms/istek', data: rows.map(r => r.cpu_ms_per_req ?? 0), backgroundColor: colors, borderRadius: 0, barPercentage: 0.55 }],
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { x: { grid: { display: false } }, y: { beginAtZero: true } },
+        },
+      });
+
+      // Mini card 1: Network overhead
+      const pcapRest = byP.rest && byP.rest.pcap_overhead_pct != null ? byP.rest.pcap_overhead_pct : 33.35;
+      document.getElementById('netBigVal').textContent = `+${pcapRest}%`;
+      document.getElementById('netSourceBadge').textContent = (byP.rest && byP.rest.pcap_overhead_pct != null) ? 'Canlı pcap' : 'Base64 teorik';
+      document.getElementById('netSubTxt').textContent =
+        `${(cfg.size_mb * 1.05).toFixed(2)} vs ${(cfg.size_mb * 1.40).toFixed(2)} MB`;
+      renderDotMatrix('netDotMatrix', [1.05, 1.06, 1.40], c.grpc_stream);
+
+      // Mini card 2: Throughput
+      const bestRps = [...rows].sort((a, b) => b.throughput_rps - a.throughput_rps)[0];
+      const maxErr = Math.max(...rows.map(r => r.error_rate_pct || 0));
+      document.getElementById('rpsBigVal').textContent = `${bestRps.throughput_rps}`;
+      document.getElementById('rpsSubTxt').textContent = `${bestRps.label} (req/s)`;
+      document.getElementById('errBadge').textContent = `Hata: %${maxErr}`;
+      renderDotMatrix('rpsDotMatrix', rows.map(r => r.throughput_rps), c.grpc_unary);
+
+      // Insights
+      buildInsights(rows);
+
+      // Table
+      document.getElementById('liveTableBody').innerHTML = rows.map(r => `
+        <tr>
+          <td><span class="tag-pill tag-${r.proto}">${r.label}</span></td>
+          <td>${r.requests ?? '-'}</td>
+          <td>${r.lat_p50_ms}</td>
+          <td><strong>${r.lat_p95_ms}</strong></td>
+          <td><strong>${r.throughput_rps}</strong></td>
+          <td>${r.cpu_avg_pct ?? '-'}%</td>
+          <td>${r.cpu_ms_per_req ?? '-'}</td>
+          <td>${r.ram_peak_mb ?? '-'}</td>
+          <td>${r.sent_per_req_mb ?? '-'}</td>
+          <td>${r.error_rate_pct ?? 0}%</td>
+        </tr>
+      `).join('');
+    }
+
+    async function refreshHistory() {
+      const r = await fetch('/api/runs');
+      const data = await r.json();
+      state.history = data.history || [];
+      const bar = document.getElementById('historyBar');
+      bar.classList.toggle('hidden', state.history.length === 0);
+      bar.innerHTML = state.history.map((h, i) => `
+        <button class="hist-btn ${i === state.selectedHistoryIdx ? 'active' : ''}" onclick="selectHistory(${i})">
+          #${state.history.length - i} · ${h.config.size_mb}MB · ${h.config.vus}VU (${h.timestamp})
+        </button>
+      `).join('');
+    }
+    function selectHistory(idx) {
+      state.selectedHistoryIdx = idx;
+      renderLiveRecord(state.history[idx]);
+      refreshHistory();
+    }
+
+    async function pollStatus() {
+      try {
+        const res = await fetch('/api/status');
+        const s = await res.json();
+
+        const dot = document.getElementById('dockerDot');
+        const txt = document.getElementById('dockerText');
+        if (s.docker && s.docker.ok) {
+          dot.className = 'dot ok';
+          txt.textContent = s.running ? 'Test Çalışıyor' : `Docker v${s.docker.version}`;
+        } else {
+          dot.className = 'dot err';
+          txt.textContent = 'Docker Kapalı';
+        }
+
+        document.getElementById('phaseText').textContent = s.phase;
+        document.getElementById('progressFill').style.width = `${s.progress}%`;
+        document.getElementById('liveStatsText').textContent =
+          `CPU: ${s.live_stats.cpu_percent != null ? s.live_stats.cpu_percent + '%' : '-'} · RAM: ${s.live_stats.mem_mb != null ? s.live_stats.mem_mb + ' MB' : '-'}`;
+
+        const logBox = document.getElementById('logBox');
+        if (s.logs && s.logs.length) {
+          logBox.textContent = s.logs.join('\n');
+          logBox.scrollTop = logBox.scrollHeight;
+        }
+
+        document.getElementById('startBtn').disabled = s.running || !(s.docker && s.docker.ok);
+        document.getElementById('stopBtn').classList.toggle('hidden', !s.running);
+
+        if (s.latest_result && s.latest_result.run_id !== state.lastRunId) {
+          state.lastRunId = s.latest_result.run_id;
+          state.selectedHistoryIdx = 0;
+          renderLiveRecord(s.latest_result);
+          refreshHistory();
+        }
+      } catch (e) {}
+    }
+
+    // SAVED 9TH WEEK RESULTS
+    async function loadSaved(previewFirst = false) {
+      const res = await fetch('/api/saved-results');
+      state.savedData = await res.json();
+      if (previewFirst && !state.currentRecord && state.savedData.load.length) {
+        const sample = state.savedData.load.filter(r => r.size_mb === 1 && r.vus === 10);
+        if (sample.length) {
+          renderLiveRecord({
+            isPreview: true,
+            elapsed_s: 0,
+            config: { size_mb: 1, vus: 10, duration_s: 10 },
+            results: sample.map(r => ({ ...r, requests: r.requests ?? '-', sent_per_req_mb: r.proto === 'rest' ? 1.40 : 1.05 })),
+          });
+        }
+      }
+      if (!document.getElementById('tab-saved').classList.contains('hidden')) {
+        renderSaved();
+      }
+    }
+
+    function setSavedSize(sz) {
+      state.savedSize = sz;
+      document.querySelectorAll('[data-fsize]').forEach(b => b.classList.toggle('active', Number(b.dataset.fsize) === sz));
+      renderSaved();
+    }
+    function setSavedVU(vu) {
+      state.savedVU = vu;
+      document.querySelectorAll('[data-fvu]').forEach(b => b.classList.toggle('active', String(b.dataset.fvu) === String(vu)));
+      renderSaved();
+    }
+    function renderSaved() {
+      if (!state.savedData) return;
+      const c = getThemeColors();
+      const allLoad = state.savedData.load.filter(r => r.size_mb === state.savedSize && (state.savedVU === 'all' || r.vus === state.savedVU));
+      const vus = state.savedVU === 'all' ? [1, 10, 50] : [state.savedVU];
+      const protos = ['rest', 'grpc_unary', 'grpc_stream'];
+      const labels = { rest: 'REST (Base64)', grpc_unary: 'gRPC Unary', grpc_stream: 'gRPC Stream' };
+
+      const makeDs = (field) => protos.map(p => ({
+        label: labels[p],
+        backgroundColor: c[p],
+        borderRadius: 0,
+        data: vus.map(v => {
+          const m = allLoad.find(r => r.proto === p && r.vus === v);
+          return m ? m[field] : 0;
+        }),
+      }));
+      const xLabels = vus.map(v => `${v} VU`);
+      const opt = {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { position: 'top', align: 'end', labels: { boxWidth: 10, usePointStyle: true } } },
+        scales: { x: { grid: { display: false } }, y: { beginAtZero: true } },
+      };
+
+      upsertChart('sChartLat', { type: 'bar', data: { labels: xLabels, datasets: makeDs('lat_p95_ms') }, options: opt });
+      upsertChart('sChartRps', { type: 'bar', data: { labels: xLabels, datasets: makeDs('throughput_rps') }, options: opt });
+      upsertChart('sChartCpu', { type: 'bar', data: { labels: xLabels, datasets: makeDs('cpu_ms_per_req') }, options: opt });
+      upsertChart('sChartRam', { type: 'bar', data: { labels: xLabels, datasets: makeDs('ram_peak_mb') }, options: opt });
+
+      document.getElementById('savedLoadBody').innerHTML = allLoad.map(r => `
+        <tr>
+          <td><span class="tag-pill tag-${r.proto}">${r.label}</span></td>
+          <td>${r.size_mb} MB</td><td>${r.vus}</td>
+          <td>${r.requests ?? '-'}</td>
+          <td>${r.lat_p50_ms}</td><td><strong>${r.lat_p95_ms}</strong></td>
+          <td><strong>${r.throughput_rps}</strong></td>
+          <td>${r.cpu_avg_pct}%</td><td>${r.cpu_ms_per_req ?? '-'}</td><td>${r.ram_peak_mb}</td>
+        </tr>
+      `).join('');
+
+      const pcapRows = state.savedData.pcap.filter(r => r.size_mb === state.savedSize);
+      document.getElementById('savedPcapBody').innerHTML = pcapRows.map(r => `
+        <tr>
+          <td><span class="tag-pill tag-${r.proto}">${r.label}</span></td>
+          <td>${r.size_mb} MB</td><td>${r.c2s_mb}</td><td>${r.wire_mb}</td>
+          <td><strong>+${r.overhead_pct}%</strong></td>
+        </tr>
+      `).join('');
+
+      const pyRows = state.savedData.python_latency.filter(r => r.size_mb === state.savedSize);
+      document.getElementById('savedPyBody').innerHTML = pyRows.map(r => `
+        <tr>
+          <td>${r.yol}</td><td>${r.size_mb} MB</td><td>${r.conc}</td>
+          <td>${r.p50_ms}</td><td>${r.p95_ms}</td><td><strong>${r.rps}</strong></td>
+        </tr>
+      `).join('');
+    }
+
+    // Init
+    applyTheme(localStorage.getItem('protobench_theme') || 'light');
+    loadSaved(true);
+    pollStatus();
+    setInterval(pollStatus, 1500);
+
+    // Global floating tooltip handler
+    const tipEl = document.createElement('div');
+    tipEl.id = 'globalTooltip';
+    document.body.appendChild(tipEl);
+    document.addEventListener('mouseover', (e) => {
+      const target = e.target.closest('[data-tip]');
+      if (!target) return;
+      const title = target.getAttribute('data-tip-title') || '';
+      const body = target.getAttribute('data-tip') || '';
+      tipEl.innerHTML = (title ? `<strong>${title}</strong>` : '') + body;
+      tipEl.classList.add('show');
+      const rect = target.getBoundingClientRect();
+      const tw = tipEl.offsetWidth;
+      const th = tipEl.offsetHeight;
+      let left = rect.left + rect.width / 2 - tw / 2;
+      left = Math.max(12, Math.min(window.innerWidth - tw - 12, left));
+      let top = rect.top - th - 10;
+      if (top < 12) top = rect.bottom + 10;
+      tipEl.style.left = `${left}px`;
+      tipEl.style.top = `${top}px`;
+    });
+    document.addEventListener('mouseout', (e) => {
+      const target = e.target.closest('[data-tip]');
+      if (!target) return;
+      if (e.relatedTarget && target.contains(e.relatedTarget)) return;
+      tipEl.classList.remove('show');
+    });
+  </script>
+</body>
+</html>
